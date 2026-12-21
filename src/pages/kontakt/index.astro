@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { siteConfig } from '../../data/site';
+---
+
+<BaseLayout
+  title="Kontakt"
+  description="Kontakt zur Musikschule HAUS DER KÜNSTE in Wangen im Allgäu (Ravensburger Str. 40) und Vogt. Telefon 07522-913439, E-Mail kontakt@hdk-wangen.de und Kontaktformular."
+>
+  <PageHeader
+    eyebrow="Wir freuen uns auf Ihre Nachricht"
+    title="Kontakt"
+    lead="Anmeldungen sind jederzeit möglich! Vereinbaren Sie gerne telefonisch, per E-Mail oder direkt über das Kontaktformular eine kostenlose Probestunde."
+    breadcrumbs={[{ label: 'Kontakt' }]}
+  />
+
+  <section class="section">
+    <div class="container contact-layout">
+      <!-- Left: Contact Details -->
+      <div class="contact-info">
+        <div class="card">
+          <div class="card__body">
+            <h2>{siteConfig.name}</h2>
+            <p class="contact-lead">Leitung: {siteConfig.leadership}</p>
+
+            <dl class="contact-dl">
+              <div>
+                <dt>Adresse</dt>
+                <dd>
+                  {siteConfig.address.street}<br />
+                  {siteConfig.address.zip} {siteConfig.address.city}
+                </dd>
+              </div>
+              <div>
+                <dt>Weiterer Unterrichtsort</dt>
+                <dd>{siteConfig.address.secondLocation}</dd>
+              </div>
+              <div>
+                <dt>Telefon</dt>
+                <dd>
+                  <a href={siteConfig.contact.phoneHref}><strong>{siteConfig.contact.phoneDisplay}</strong></a>
+                </dd>
+              </div>
+              <div>
+                <dt>E-Mail</dt>
+                <dd>
+                  <a href={`mailto:${siteConfig.contact.email}`}><strong>{siteConfig.contact.email}</strong></a>
+                </dd>
+              </div>
+              <div>
+                <dt>Telefonische Erreichbarkeit</dt>
+                <dd>
+                  In der Regel Mo – Fr 9:00 – 12:00 Uhr außer in den Schulferien. Falls Sie uns
+                  nicht erreichen, sind wir meist im Unterricht. Sprechen Sie Ihre Nachricht in
+                  diesem Fall bitte auf den Anrufbeantworter – wir rufen gerne zurück.
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="contact-photos">
+          <figure class="photo-frame" style="margin: 0; aspect-ratio: 4 / 3;">
+            <img src="/images/kontakt-1.jpg" alt="Eingang und Räume der Musikschule Haus der Künste in Wangen" loading="lazy" />
+          </figure>
+          <figure class="photo-frame" style="margin: 0; aspect-ratio: 4 / 3;">
+            <img src="/images/kontakt-2.jpg" alt="Musikunterricht im Haus der Künste Wangen" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+
+      <!-- Right: Accessible Inline Contact Form -->
+      <div class="card">
+        <div class="card__body">
+          <h2>Kontaktformular</h2>
+          <p class="lead" style="font-size: 0.98rem; margin-bottom: 1.25rem;">
+            Mit <span class="required-mark" aria-hidden="true">*</span> gekennzeichnete Felder müssen ausgefüllt werden.
+          </p>
+
+          <form class="form-grid form-grid--2 js-hdk-form" data-form-subject="Kontaktanfrage über Kontaktseite" novalidate>
+            <div class="form-field">
+              <label for="kontakt-name">Name <span class="required-mark" aria-hidden="true">*</span></label>
+              <input id="kontakt-name" name="name" type="text" required autocomplete="name" aria-describedby="kontakt-name-err" />
+              <span id="kontakt-name-err" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="kontakt-email">E-Mail <span class="required-mark" aria-hidden="true">*</span></label>
+              <input id="kontakt-email" name="email" type="email" required autocomplete="email" aria-describedby="kontakt-email-err" />
+              <span id="kontakt-email-err" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field form-field--full">
+              <label for="kontakt-telefon">Telefonnummer (für Terminvereinbarung hilfreich)</label>
+              <input id="kontakt-telefon" name="telefon" type="tel" autocomplete="tel" />
+            </div>
+
+            <div class="form-field form-field--full">
+              <label for="kontakt-interesse">Interesse an <span class="required-mark" aria-hidden="true">*</span></label>
+              <input id="kontakt-interesse" name="interesse" type="text" required placeholder="z. B. Probestunde Klavier, MFE, Veeh-Harfe, Musik-Zeitkarte" aria-describedby="kontakt-interesse-err" />
+              <span id="kontakt-interesse-err" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field form-field--full">
+              <label for="kontakt-nachricht">Ihre Nachricht</label>
+              <textarea id="kontakt-nachricht" name="nachricht"></textarea>
+            </div>
+
+            <div class="form-field form-field--full">
+              <label class="checkbox-field" for="kontakt-dsgvo">
+                <input id="kontakt-dsgvo" name="dsgvo" type="checkbox" required aria-describedby="kontakt-dsgvo-err" />
+                <span>
+                  <span class="required-mark" aria-hidden="true">*</span> Ich stimme zu, dass meine Angaben aus diesem Formular zur Beantwortung meiner Anfrage erhoben und verarbeitet werden und akzeptiere die <a href="/datenschutz/">Datenschutzerklärung</a>.
+                </span>
+              </label>
+              <span id="kontakt-dsgvo-err" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field form-field--full">
+              <div class="form-status" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="form-field form-field--full">
+              <button type="submit" class="btn btn--primary">Nachricht absenden</button>
+            </div>
+          </form>
+
+          <p class="gdpr-hint">
+            <strong>Hinweis zum Datenschutz:</strong> Wenn Sie die im Kontaktformular eingegebenen
+            Daten durch Klick auf den Button „Nachricht absenden“ übersenden, erklären Sie sich
+            damit einverstanden, dass wir Ihre Angaben für Ihre Kontaktaufnahme verwenden. Eine
+            Weitergabe an Dritte findet grundsätzlich nicht statt, es sei denn, geltende
+            Datenschutzvorschriften rechtfertigen eine Übertragung oder wir sind dazu gesetzlich
+            verpflichtet. Sie können Ihre Einwilligung jederzeit für die Zukunft per E-Mail an{' '}
+            <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a> widerrufen.
+            Detaillierte Informationen finden Sie in unserer{' '}
+            <a href="/datenschutz/">Datenschutzerklärung</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-layout {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 920px) {
+    .contact-layout {
+      grid-template-columns: 0.92fr 1.08fr;
+    }
+  }
+
+  .contact-info {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .contact-lead {
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 1.2rem;
+  }
+
+  .contact-dl {
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .contact-dl dt {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--brand);
+  }
+
+  .contact-dl dd {
+    margin: 0.15rem 0 0;
+  }
+
+  .contact-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .gdpr-hint {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+    line-height: 1.55;
+  }
+</style>

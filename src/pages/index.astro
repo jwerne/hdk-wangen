@@ -1,0 +1,434 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TrialCtaBand from '../components/TrialCtaBand.astro';
+import YouTubeConsent from '../components/YouTubeConsent.astro';
+import { homeHighlights, homeGallery, unterrichtCards } from '../data/content';
+import { siteConfig } from '../data/site';
+---
+
+<BaseLayout
+  title="Musikschule HAUS DER KÜNSTE Wangen im Allgäu"
+  description="Musikschule HAUS DER KÜNSTE in Wangen im Allgäu und Vogt: schülerzentrierter Musikunterricht ohne Leistungsdruck für Jung und Alt. Jetzt kostenlose Probestunde vereinbaren!"
+>
+  <!-- Hero Section -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow">Wangen im Allgäu &amp; Vogt · seit über 25 Jahren</span>
+        <h1 id="hero-heading">
+          Musikschule <span class="hero__accent">HAUS DER KÜNSTE</span> – mit Freude musizieren
+        </h1>
+        <p class="lead">
+          Schülerzentrierter Musikunterricht ohne Leistungsdruck für Jung und Alt,
+          für Anfänger und Fortgeschrittene, für Laienmusiker und angehende Profis.
+        </p>
+
+        <div class="btn-group" style="margin-top: 1.5rem;">
+          <button
+            type="button"
+            class="btn btn--primary"
+            data-open-dialog="dialog-probestunde"
+          >
+            Kostenlose Probestunde anfragen*
+          </button>
+          <a href="/unterricht/" class="btn btn--outline">
+            Unterrichtsangebote entdecken
+          </a>
+        </div>
+
+        <dl class="hero-stats" aria-label="Die Musikschule in Zahlen">
+          <div class="hero-stat">
+            <dt>Schülerinnen &amp; Schüler</dt>
+            <dd>ca. 300</dd>
+          </div>
+          <div class="hero-stat">
+            <dt>Lehrkräfte</dt>
+            <dd>19</dd>
+          </div>
+          <div class="hero-stat">
+            <dt>Unterrichtsfächer</dt>
+            <dd>28</dd>
+          </div>
+          <div class="hero-stat">
+            <dt>Standorte</dt>
+            <dd>Wangen &amp; Vogt</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero-collage">
+          <figure class="hero-collage__main photo-frame">
+            <img
+              src={homeGallery[0].src}
+              alt={homeGallery[0].alt}
+              width="640"
+              height="480"
+              fetchpriority="high"
+            />
+          </figure>
+          <figure class="hero-collage__sub photo-frame">
+            <img
+              src={homeGallery[1].src}
+              alt={homeGallery[1].alt}
+              width="360"
+              height="270"
+            />
+          </figure>
+          <div class="hero-mascot-card">
+            <img
+              src="/images/logo-hdk.png"
+              alt="Logo der Musikschule Haus der Künste: Musiker auf Einrad über Klaviertasten mit dem Schriftzug mit Freude musizieren"
+              width="92"
+              height="170"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / School Profile -->
+  <section class="section section--surface" aria-labelledby="about-heading">
+    <div class="container split">
+      <div>
+        <span class="eyebrow eyebrow--green">Über unsere Musikschule</span>
+        <h2 id="about-heading">Das HAUS DER KÜNSTE ist eine Musikschule …</h2>
+        <ul class="check-list" style="margin-top: 1.25rem;">
+          {homeHighlights.map((item) => (
+            <li>… {item}</li>
+          ))}
+        </ul>
+        <p style="margin-top: 1.4rem; font-weight: 600; color: var(--brand);">
+          Eine Anmeldung ist jederzeit möglich.
+        </p>
+      </div>
+
+      <div class="home-photo-trio">
+        <figure class="photo-frame">
+          <img src={homeGallery[2].src} alt={homeGallery[2].alt} loading="lazy" />
+        </figure>
+        <figure class="photo-frame">
+          <img src={homeGallery[3].src} alt={homeGallery[3].alt} loading="lazy" />
+        </figure>
+        <figure class="photo-frame">
+          <img src={homeGallery[4].src} alt={homeGallery[4].alt} loading="lazy" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy / Music touches the soul -->
+  <section class="section" aria-labelledby="philosophy-heading">
+    <div class="container">
+      <div class="philosophy-card">
+        <span class="eyebrow">Unsere Überzeugung</span>
+        <h2 id="philosophy-heading">Musik berührt die Seele</h2>
+        <p class="lead">
+          Musik begleitet die Menschheit, seit es sie gibt. Sie begleitet uns in guten Tagen
+          und zu schlechten Zeiten. <strong>Musik gehört zu unserer Kultur.</strong>
+        </p>
+        <blockquote class="philosophy-quote">
+          „Ach, hätte ich doch schon früher ein Instrument gelernt“
+        </blockquote>
+        <p>
+          Wie viele Menschen sagen genau diesen Satz? <strong>Hier habt ihr die Möglichkeit dazu!</strong>
+          Es ist nie zu spät – ruft einfach an und vereinbart eine kostenlose Probestunde.
+        </p>
+        <div class="btn-group" style="margin-top: 1.35rem;">
+          <button
+            type="button"
+            class="btn btn--primary"
+            data-open-dialog="dialog-probestunde"
+          >
+            Anmeldung zur kostenlosen Probestunde*
+          </button>
+          <a href="/musikzeitkarte/" class="btn btn--outline">
+            Flexibel für Erwachsene: Musik-Zeitkarte
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Program Overview -->
+  <section class="section section--surface" aria-labelledby="offers-heading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Für jedes Alter das passende Angebot</span>
+          <h2 id="offers-heading">Unsere Unterrichtsangebote</h2>
+        </div>
+        <a href="/unterricht/" class="btn btn--ghost btn--sm">Alle Angebote ansehen</a>
+      </div>
+
+      <div class="grid grid--4">
+        {unterrichtCards.map((card) => (
+          <article class="card card--interactive">
+            <div class="card__media">
+              <img src={card.image} alt={card.imageAlt} loading="lazy" />
+            </div>
+            <div class="card__body">
+              <span class="card-age">{card.age}</span>
+              <h3>{card.title}</h3>
+              <p>{card.description}</p>
+              <div class="card__footer">
+                <a href={card.href} class="btn btn--outline btn--sm">
+                  Mehr erfahren <span class="sr-only">über {card.title}</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="extra-links-strip">
+        <a href="/veeh-harfe/" class="extra-tile">
+          <span class="extra-tile__tag">Ohne Notenkenntnisse</span>
+          <strong>Veeh-Harfe</strong>
+          <span>Schnupperkurse, Leihinstrumente &amp; Ensembles</span>
+        </a>
+        <a href="/workshops/" class="extra-tile">
+          <span class="extra-tile__tag">Aktuelle Kurse 2027</span>
+          <strong>Musikalische Workshops</strong>
+          <span>Djembé, Veeh-Harfe &amp; Didgeridoo</span>
+        </a>
+        <a href="/gebuehren/" class="extra-tile">
+          <span class="extra-tile__tag">Transparent &amp; fair</span>
+          <strong>Gebühren &amp; Sozialfonds</strong>
+          <span>Monatstarife, 10 % Familienermäßigung &amp; Zuschüsse</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Videos & Schuljahresplan -->
+  <section class="section" aria-labelledby="media-heading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow eyebrow--green">Hören &amp; Sehen</span>
+          <h2 id="media-heading">Einblicke &amp; Schuljahresplan</h2>
+        </div>
+        <a
+          href={siteConfig.downloads.schuljahresplan.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--secondary btn--sm"
+        >
+          {siteConfig.downloads.schuljahresplan.title} (PDF)
+        </a>
+      </div>
+
+      <div class="grid grid--2">
+        {siteConfig.footerVideos.map((video) => (
+          <YouTubeConsent
+            videoId={video.id}
+            title={video.title}
+            caption={video.caption}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <TrialCtaBand showFootnote={true} />
+</BaseLayout>
+
+<style>
+  .hero {
+    background: linear-gradient(180deg, var(--surface-rose) 0%, var(--bg) 100%);
+    padding-block: clamp(2.5rem, 6vw, 4.75rem);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero__grid {
+    display: grid;
+    gap: clamp(2rem, 4.5vw, 3.5rem);
+    align-items: center;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 960px) {
+    .hero__grid {
+      grid-template-columns: 1.08fr 0.92fr;
+    }
+  }
+
+  .hero__accent {
+    color: var(--brand);
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem;
+    margin: 2rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (min-width: 560px) {
+    .hero-stats {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+
+  .hero-stat dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--brand);
+    line-height: 1.2;
+  }
+
+  .hero-stat dt {
+    font-size: 0.84rem;
+    color: var(--ink-secondary);
+    font-weight: 500;
+    margin-top: 0.15rem;
+  }
+
+  /* Collage */
+  .hero-collage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 0.72fr;
+    gap: 1rem;
+    align-items: end;
+  }
+
+  .hero-collage__main {
+    grid-column: 1 / -1;
+    margin: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .hero-collage__sub {
+    margin: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero-mascot-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+
+  .hero-mascot-card img {
+    max-height: 155px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .home-photo-trio {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .home-photo-trio figure {
+    margin: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .home-photo-trio figure:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+  }
+
+  .philosophy-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--gold);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.75rem, 4.5vw, 3rem);
+    box-shadow: var(--shadow-sm);
+    max-width: 920px;
+    margin-inline: auto;
+  }
+
+  .philosophy-quote {
+    margin: 1.25rem 0;
+    padding: 1rem 1.35rem;
+    background: var(--surface-gold);
+    border-radius: var(--radius-md);
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    font-style: italic;
+    color: var(--ink);
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .card-age {
+    display: inline-block;
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 0.35rem;
+  }
+
+  .extra-links-strip {
+    margin-top: 2rem;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  }
+
+  .extra-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.25rem 1.4rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .extra-tile:hover {
+    background: var(--surface-rose);
+    border-color: var(--brand);
+  }
+
+  .extra-tile__tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--brand);
+  }
+
+  .extra-tile strong {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--ink);
+  }
+
+  .extra-tile span:last-child {
+    font-size: 0.93rem;
+    color: var(--ink-secondary);
+  }
+</style>

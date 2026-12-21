@@ -1,0 +1,349 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import YouTubeConsent from '../../components/YouTubeConsent.astro';
+import { workshopConditions } from '../../data/content';
+import { siteConfig } from '../../data/site';
+---
+
+<BaseLayout
+  title="Veeh-Harfe – Musizieren ohne Notenkenntnisse"
+  description="Veeh-Harfe im HAUS DER KÜNSTE Wangen (Autorisierter Veeh-Partner): Schnupperkurse 2027, Leihinstrumente (30 €/Monat), Einzel-, Gruppen- und Ensembleunterricht."
+>
+  <PageHeader
+    eyebrow="Autorisierter Veeh-Partner"
+    title="Veeh-Harfe"
+    lead="Sie wollten schon immer mal Musik machen oder wieder damit beginnen? Die Veeh-Harfe ist ein wunderschön klingendes Saiteninstrument, das man ganz ohne Notenkenntnisse spielen kann."
+    breadcrumbs={[{ label: 'Veeh-Harfe' }]}
+  />
+
+  <!-- Intro & Schnupperkurs -->
+  <section class="section">
+    <div class="container split">
+      <div>
+        <span class="eyebrow eyebrow--green">Frühjahr 2027 · nach Vereinbarung</span>
+        <h2>Schnupperkurs für Veeh-Harfe</h2>
+        <p>
+          In entspannter Atmosphäre können Sie die Veeh-Harfe kennenlernen und schon schnell erste
+          Volkslieder darauf spielen. Der Schnupperkurs richtet sich an Anfängerinnen und Anfänger,
+          die in Ruhe die Grundlagen lernen möchten.
+        </p>
+
+        <dl class="veeh-facts">
+          <div>
+            <dt>Ort</dt>
+            <dd>Im Haus der Künste oder im Treffpunkt Aumühle (Aumühleweg 1)</dd>
+          </div>
+          <div>
+            <dt>Gruppengröße &amp; Dauer</dt>
+            <dd>Für 4 – 7 Personen · einmalig 2 – 2,5 Stunden</dd>
+          </div>
+          <div>
+            <dt>Kosten</dt>
+            <dd><strong>35,00 € pro Person inkl. Leihinstrument</strong></dd>
+          </div>
+          <div>
+            <dt>Hinweis</dt>
+            <dd>Bitte bei Anmeldung angeben, ob ein Leihinstrument benötigt wird.</dd>
+          </div>
+        </dl>
+
+        <div class="gewin-box">
+          <img
+            src="/images/partner-gewin.png"
+            alt="Logo GeWin – Gemeinsam Wangen inklusiv"
+            width="120"
+            height="60"
+            loading="lazy"
+          />
+          <p style="margin: 0;">
+            In Kooperation mit <strong>GeWin – Gemeinsam Wangen inklusiv</strong> finden regelmäßig
+            Kurse im Treffpunkt Aumühle, Aumühleweg 1 statt.
+          </p>
+        </div>
+
+        <div class="btn-group" style="margin-top: 1.5rem;">
+          <button type="button" class="btn btn--primary" data-open-dialog="dialog-veeh">
+            Zum Schnupperkurs anmelden
+          </button>
+          <a href={siteConfig.contact.phoneHref} class="btn btn--outline">
+            Tel.: {siteConfig.contact.phoneDisplay}
+          </a>
+        </div>
+      </div>
+
+      <div class="veeh-media-stack">
+        <figure class="photo-frame" style="margin: 0; aspect-ratio: 4 / 3;">
+          <img src="/images/veeh-1.jpg" alt="Nahaufnahme einer Veeh-Harfe beim Spielen" loading="lazy" />
+        </figure>
+        <blockquote class="veeh-quote">
+          „Ich hätte nie gedacht, dass ich mit über 90 Jahren noch ein Instrument anfange und ich
+          habe so große Freude daran!“
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rental, Lessons & Ensembles -->
+  <section class="section section--surface" aria-labelledby="veeh-offers-heading">
+    <div class="container">
+      <div class="split split--reverse">
+        <div>
+          <span class="eyebrow">Für Kinder, Erwachsene &amp; Einrichtungen</span>
+          <h2 id="veeh-offers-heading">Unterricht, Leihinstrumente &amp; Ensembles</h2>
+          <p>
+            Die Veeh-Harfe ist nicht nur bei Kindern, älteren Menschen und Menschen mit
+            Beeinträchtigung beliebt, sondern ist auch das ideale Instrument für alle, die die
+            Musik in ihrem Leben bisher vermisst haben oder nach langer Pause wieder einsteigen
+            möchten.
+          </p>
+          <p>
+            Durch ein speziell entwickeltes Notenschreibsystem lassen sich die Lieder ganz leicht
+            auf die gewünschte Singhöhe verschieben. Dadurch ist auch ein gemeinsames Musizieren
+            mit anderen Instrumenten leicht möglich.
+          </p>
+
+          <ul class="check-list" style="margin: 1.25rem 0;">
+            <li><strong>Leih-Harfen:</strong> Veeh-Harfen können für <strong>30,00 € pro Monat</strong> ausgeliehen werden.</li>
+            <li><strong>Ensembles ab 4 Personen:</strong> à 50 Min. für <strong>12,00 € / Termin</strong> (verschiedene Termine auf Anfrage).</li>
+            <li><strong>Einzel- oder Gruppenunterricht:</strong> Kurse und Workshops können nach Ihren Wünschen individuell angepasst werden.</li>
+            <li><strong>Wir kommen auch in Ihre Einrichtung!</strong></li>
+          </ul>
+
+          <div class="btn-group" style="margin-top: 1.35rem;">
+            <a href="/gebuehren/" class="btn btn--outline btn--sm">Gebühren &amp; Bedingungen</a>
+            <a href="/ensembles/" class="btn btn--ghost btn--sm">Veeh-Harfen-Ensembles</a>
+          </div>
+        </div>
+
+        <div class="veeh-duo">
+          <figure class="photo-frame" style="margin: 0; aspect-ratio: 4 / 3;">
+            <img src="/images/veeh-2.jpg" alt="Gemeinsames Musizieren auf der Veeh-Harfe" loading="lazy" />
+          </figure>
+          <figure class="photo-frame" style="margin: 0; aspect-ratio: 4 / 3;">
+            <img src="/images/veeh-blumen.jpg" alt="Veeh-Harfe geschmückt mit Blumen bei einem Konzert" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Videos (2-Click GDPR) -->
+  <section class="section" aria-labelledby="veeh-videos-heading">
+    <div class="container">
+      <span class="eyebrow eyebrow--green">Klangbeispiele</span>
+      <h2 id="veeh-videos-heading" style="margin-bottom: 1.5rem;">Die Veeh-Harfe erleben</h2>
+      <div class="grid grid--2">
+        <YouTubeConsent
+          videoId="DtincDFdhjM"
+          title="Veeh-Harfe – Klangbeispiel 1"
+          caption="Einblick in Spielweise und Klang der Veeh-Harfe."
+        />
+        <YouTubeConsent
+          videoId="zTTPi23xW6o"
+          title="Veeh-Harfe – Klangbeispiel 2"
+          caption="Gemeinsames Musizieren mit der Veeh-Harfe."
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Landesgartenschau Highlight -->
+  <section class="section section--surface" aria-labelledby="veeh-lgs-heading">
+    <div class="container">
+      <div class="lgs-head">
+        <div>
+          <span class="eyebrow">Besonderer Höhepunkt</span>
+          <h2 id="veeh-lgs-heading">Veeh-Harfe auf der Landesgartenschau Wangen 2024</h2>
+          <p class="lead" style="max-width: 68ch;">
+            Ob beim <strong>Tag der Inklusion</strong> im Mai 2024 mit fast 30 Musikerinnen und
+            Musikern aus sieben Ensembles („Mittendrin statt außen vor“) oder am 13. Juli 2024 bei
+            „Sanfte Saitenklänge auf der Marktbühne“ mit Gelegenheit zum Ausprobieren – die
+            Veeh-Harfe begeisterte das Publikum.
+          </p>
+        </div>
+        <img
+          src="/images/partner-lgs.jpg"
+          alt="Logo Landesgartenschau Wangen im Allgäu 2024"
+          class="lgs-logo"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="grid grid--3" style="margin-top: 1.5rem;">
+        <figure class="photo-frame" style="margin: 0; aspect-ratio: 4 / 3;">
+          <img src="/images/veeh-mittendrin-2.jpg" alt="Sieben Veeh-Harfen-Ensembles beim Tag der Inklusion auf der Landesgartenschau 2024" loading="lazy" />
+        </figure>
+        <figure class="photo-frame" style="margin: 0; aspect-ratio: 4 / 3;">
+          <img src="/images/veeh-lgs-1.jpg" alt="Konzert auf der Marktbühne der Landesgartenschau Wangen" loading="lazy" />
+        </figure>
+        <figure class="photo-frame" style="margin: 0; aspect-ratio: 4 / 3;">
+          <img src="/images/veeh-lgs-2.jpg" alt="Besucherinnen und Besucher probieren die Veeh-Harfe aus" loading="lazy" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Accessible Veeh-Harfe Schnupperkurs Modal -->
+  <dialog id="dialog-veeh" class="hdk-dialog" aria-labelledby="dialog-veeh-title">
+    <div class="dialog__header">
+      <div>
+        <span class="eyebrow">Veeh-Harfe kennenlernen</span>
+        <h2 id="dialog-veeh-title" class="dialog__title">
+          Anmeldung zum Veeh-Harfen-Schnupperkurs
+        </h2>
+      </div>
+      <button type="button" class="dialog__close" data-close-dialog aria-label="Dialog schließen">
+        &times;
+      </button>
+    </div>
+
+    <div class="dialog__body">
+      <form class="form-grid form-grid--2 js-hdk-form" data-form-subject="Anmeldung Veeh-Harfen-Schnupperkurs" novalidate>
+        <div class="form-field">
+          <label for="vh-name">Name <span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="vh-name" name="name" type="text" required autocomplete="name" aria-describedby="vh-name-err" />
+          <span id="vh-name-err" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="vh-email">E-Mail <span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="vh-email" name="email" type="email" required autocomplete="email" aria-describedby="vh-email-err" />
+          <span id="vh-email-err" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="vh-telefon">Telefon <span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="vh-telefon" name="telefon" type="tel" required autocomplete="tel" aria-describedby="vh-telefon-err" />
+          <span id="vh-telefon-err" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="vh-leih">Benötigen Sie eine Leih-Harfe? <span class="required-mark" aria-hidden="true">*</span></label>
+          <select id="vh-leih" name="leih_harfe" required aria-describedby="vh-leih-err">
+            <option value="">Bitte auswählen …</option>
+            <option value="Ja, ich benötige eine Leih-Harfe">Ja, ich benötige eine Leih-Harfe</option>
+            <option value="Nein, ich bringe eine eigene Harfe mit">Nein, ich bringe eine eigene Harfe mit</option>
+          </select>
+          <span id="vh-leih-err" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-field form-field--full">
+          <label for="vh-adresse">Adresse</label>
+          <input id="vh-adresse" name="adresse" type="text" autocomplete="street-address" />
+        </div>
+
+        <div class="form-field form-field--full">
+          <label for="vh-mitteilung">Mitteilung</label>
+          <textarea id="vh-mitteilung" name="mitteilung"></textarea>
+        </div>
+
+        <div class="form-field form-field--full">
+          <div class="notice notice--gold" style="padding: 0.9rem 1.1rem; font-size: 0.88rem;">
+            <strong>Anmeldebedingungen:</strong>
+            <ul style="margin: 0.4rem 0 0; padding-left: 1.2rem;">
+              {workshopConditions.map((c) => <li>{c}</li>)}
+            </ul>
+          </div>
+        </div>
+
+        <div class="form-field form-field--full">
+          <label class="checkbox-field" for="vh-dsgvo">
+            <input id="vh-dsgvo" name="dsgvo" type="checkbox" required aria-describedby="vh-dsgvo-err" />
+            <span>
+              <span class="required-mark" aria-hidden="true">*</span> Ich akzeptiere die Anmeldebedingungen und stimme der <a href="/datenschutz/">Datenschutzerklärung</a> zu.
+            </span>
+          </label>
+          <span id="vh-dsgvo-err" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-field form-field--full">
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="form-field form-field--full">
+          <button type="submit" class="btn btn--primary">Anmeldung absenden</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+</BaseLayout>
+
+<style>
+  .veeh-facts {
+    margin: 1.25rem 0;
+    padding: 1.1rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .veeh-facts dt {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--brand);
+  }
+
+  .veeh-facts dd {
+    margin: 0.15rem 0 0;
+  }
+
+  .gewin-box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--surface-sage);
+    border: 1px solid #c5dfc9;
+    border-radius: var(--radius-md);
+  }
+
+  .gewin-box img {
+    background: #ffffff;
+    padding: 0.35rem 0.5rem;
+    border-radius: var(--radius-sm);
+    max-width: 110px;
+    height: auto;
+    flex-shrink: 0;
+  }
+
+  .veeh-media-stack {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .veeh-quote {
+    margin: 0;
+    padding: 1.25rem 1.5rem;
+    background: var(--surface-gold);
+    border-left: 4px solid var(--gold);
+    border-radius: var(--radius-md);
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--ink);
+  }
+
+  .veeh-duo {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .lgs-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .lgs-logo {
+    max-width: 150px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+</style>

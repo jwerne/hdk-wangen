@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import TrialCtaBand from '../../components/TrialCtaBand.astro';
+import { instrumentGroups } from '../../data/content';
+---
+
+<BaseLayout
+  title="Instrumental- & Gesangsunterricht"
+  description="Individueller Instrumental- und Gesangsunterricht in 28 Fächern im HAUS DER KÜNSTE Wangen & Vogt – von Klavier, Gitarre und Geige bis Schlagzeug, Veeh-Harfe und Gesang."
+>
+  <PageHeader
+    eyebrow="28 Fächer für Jung und Alt"
+    title="Instrumental- & Gesangsunterricht"
+    lead="Der Instrumental- und Gesangsunterricht wird individuell auf die Bedürfnisse der Schülerinnen und Schüler ausgerichtet. Bei uns werden nicht nur talentierte Menschen ausgebildet, sondern auch alle, die einfach Lust haben, sich mit Musik zu beschäftigen oder zu entspannen."
+    breadcrumbs={[
+      { label: 'Unterricht', href: '/unterricht/' },
+      { label: 'Instrumental- & Gesangsunterricht' },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="split" style="margin-bottom: 3rem;">
+        <div>
+          <span class="eyebrow eyebrow--green">Unsere Fächervielfalt</span>
+          <h2>Folgende Fächer bieten wir derzeit an</h2>
+          <p>
+            Ob Einzelunterricht oder Zweierunterricht, klassisch oder modern, für Kinder,
+            Jugendliche oder erwachsene Wiedereinsteiger: Unsere 19 Lehrerinnen und Lehrer
+            gestalten den Unterricht persönlich und ohne Leistungsdruck.
+          </p>
+          <div class="btn-group" style="margin-top: 1.25rem;">
+            <button type="button" class="btn btn--primary" data-open-dialog="dialog-probestunde">
+              Kostenlose Probestunde anfragen
+            </button>
+            <a href="/gebuehren/" class="btn btn--outline">Gebühren &amp; Bedingungen</a>
+          </div>
+        </div>
+
+        <figure class="photo-frame" style="margin: 0; aspect-ratio: 16 / 10;">
+          <img
+            src="/images/instrumente-hero.jpg"
+            alt="Auftritt von Schülerinnen und Schülern der Musikschule Haus der Künste mit verschiedenen Instrumenten"
+            loading="lazy"
+          />
+        </figure>
+      </div>
+
+      <div class="grid grid--3">
+        {instrumentGroups.map((group) => (
+          <section class="instrument-box" aria-labelledby={`cat-${group.category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>
+            <h3 id={`cat-${group.category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>
+              {group.category}
+            </h3>
+            <ul class="instrument-list">
+              {group.items.map((item) => (
+                <li>
+                  {item === 'Veeh-Harfe' ? (
+                    <a href="/veeh-harfe/">{item}</a>
+                  ) : item === 'Bands' || item === 'Ensembles' ? (
+                    <a href="/ensembles/">{item}</a>
+                  ) : (
+                    item
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <TrialCtaBand />
+</BaseLayout>
+
+<style>
+  .instrument-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .instrument-box h3 {
+    font-size: 1.2rem;
+    color: var(--brand);
+    padding-bottom: 0.7rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .instrument-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .instrument-list li {
+    position: relative;
+    padding-left: 1.15rem;
+    font-weight: 500;
+  }
+
+  .instrument-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+</style>

@@ -1,0 +1,225 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import TrialCtaBand from '../../components/TrialCtaBand.astro';
+import { recentEvents } from '../../data/content';
+import { siteConfig } from '../../data/site';
+---
+
+<BaseLayout
+  title="Termine & Rückblicke"
+  description="Aktuelle Termine, Workshops, Schuljahresplan 2026/2027 und Rückblicke auf Vorspieltage und Konzerte der Musikschule HAUS DER KÜNSTE Wangen."
+>
+  <PageHeader
+    eyebrow="Veranstaltungen, Konzerte & Workshops"
+    title="Termine & Rückblicke"
+    lead="Von Vorspieltagen über Adventskonzerte bis zu unseren Workshops 2027 – hier finden Sie aktuelle Hinweise sowie Eindrücke aus dem Musikschulleben."
+    breadcrumbs={[{ label: 'Termine' }]}
+  />
+
+  <!-- Current / Upcoming Highlights -->
+  <section class="section section--compact">
+    <div class="container">
+      <div class="grid grid--2">
+        <article class="card card--interactive">
+          <div class="card__media">
+            <img
+              src="/images/workshops-teaser.jpg"
+              alt="Musikalische Workshops 2027 im Haus der Künste"
+              loading="lazy"
+            />
+          </div>
+          <div class="card__body">
+            <span class="eyebrow eyebrow--green" style="margin-bottom: 0.35rem;">Aktuell · Frühjahr 2027</span>
+            <h2>Musikalische Workshops 2027</h2>
+            <p>
+              Djembe / Trommel-Workshop, Veeh-Harfen-Schnupperkurs sowie Didgeridoo &amp;
+              Zirkularatmung – Termine nach Vereinbarung.
+            </p>
+            <div class="card__footer">
+              <a href="/workshops/" class="btn btn--primary btn--sm">Zu den Workshops</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__body" style="justify-content: center;">
+            <span class="eyebrow" style="margin-bottom: 0.35rem;">Schuljahr 2026/2027</span>
+            <h2>Schuljahresplan &amp; Ferienzeiten</h2>
+            <p>
+              Der Unterricht orientiert sich an den Schulferien der allgemeinbildenden Schulen in
+              Wangen im Allgäu. Alle Unterrichts- und Ferientage des laufenden Schuljahres finden
+              Sie kompakt im Schuljahresplan.
+            </p>
+            <div class="card__footer">
+              <a
+                href={siteConfig.downloads.schuljahresplan.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--secondary btn--sm"
+              >
+                {siteConfig.downloads.schuljahresplan.label}
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Event Highlights (2025–2026) -->
+  <section class="section section--surface" aria-labelledby="rueckblicke-heading">
+    <div class="container">
+      <span class="eyebrow">Rückblicke 2025 &amp; 2026</span>
+      <h2 id="rueckblicke-heading" style="margin-bottom: 2rem;">Vergangene Veranstaltungen</h2>
+
+      <div class="events-timeline">
+        {recentEvents.map((ev) => (
+          <article class="event-card" aria-labelledby={`ev-${ev.id}`}>
+            <div class="event-card__header">
+              <span class="event-date">{ev.dateLabel}</span>
+              <h3 id={`ev-${ev.id}`}>{ev.title}</h3>
+              {ev.location && <p class="event-location">{ev.location}</p>}
+            </div>
+
+            <div class="event-card__body">
+              {ev.description.map((para) => <p>{para}</p>)}
+
+              {ev.externalLink && (
+                <p>
+                  <a href={ev.externalLink.href} target="_blank" rel="noopener noreferrer">
+                    {ev.externalLink.label} (externer Link)
+                  </a>
+                </p>
+              )}
+
+              {ev.images.length > 0 && (
+                <div class="event-photos">
+                  {ev.images.map((img) => (
+                    <button
+                      type="button"
+                      class="event-photo-btn"
+                      data-lightbox-src={img.src}
+                      data-lightbox-alt={img.alt}
+                      aria-label={`Foto vergrößern: ${img.alt}`}
+                    >
+                      <img src={img.src} alt={img.alt} loading="lazy" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Accessible Native Lightbox Dialog -->
+  <dialog id="dialog-lightbox" class="hdk-dialog hdk-dialog--lightbox" aria-labelledby="lightbox-caption">
+    <div class="dialog__header">
+      <h2 id="lightbox-caption" class="dialog__title" style="font-size: 1.1rem;">Fotoansicht</h2>
+      <button type="button" class="dialog__close" data-close-dialog aria-label="Fotoansicht schließen">
+        &times;
+      </button>
+    </div>
+    <div class="dialog__body" style="padding: 1rem; text-align: center;">
+      <img id="lightbox-img" src="" alt="" style="max-height: 70vh; margin-inline: auto; border-radius: 10px;" />
+    </div>
+  </dialog>
+
+  <TrialCtaBand />
+
+  <script is:inline>
+    (() => {
+      const lb = document.getElementById('dialog-lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbCaption = document.getElementById('lightbox-caption');
+      if (!lb || !lbImg || !lbCaption) return;
+      let trigger = null;
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-lightbox-src]');
+        if (!btn) return;
+        trigger = btn;
+        const src = btn.getAttribute('data-lightbox-src') || '';
+        const alt = btn.getAttribute('data-lightbox-alt') || 'Veranstaltungsfoto';
+        lbImg.src = src;
+        lbImg.alt = alt;
+        lbCaption.textContent = alt;
+        lb.showModal();
+      });
+
+      lb.addEventListener('close', () => {
+        if (trigger) trigger.focus();
+      });
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .events-timeline {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .event-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.35rem, 3vw, 2rem);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .event-date {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--brand);
+    background: var(--brand-tint);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-pill);
+    margin-bottom: 0.6rem;
+  }
+
+  .event-location {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--green);
+    margin-top: -0.2rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .event-photos {
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 0.85rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  }
+
+  .event-photo-btn {
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--surface);
+    aspect-ratio: 4 / 3;
+    cursor: pointer;
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+
+  .event-photo-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .event-photo-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hdk-dialog--lightbox {
+    width: min(94vw, 900px);
+  }
+</style>

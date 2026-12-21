@@ -1,0 +1,325 @@
+---
+import { siteConfig } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <!-- Column 1: School Identity & Contact -->
+      <div class="footer-col footer-col--brand">
+        <div class="footer-brand">
+          <img
+            src="/images/logo-hdk.png"
+            alt=""
+            width="44"
+            height="81"
+            class="footer-brand__logo"
+            aria-hidden="true"
+          />
+          <div>
+            <p class="footer-brand__title">{siteConfig.name}</p>
+            <p class="footer-brand__claim">{siteConfig.claim}</p>
+          </div>
+        </div>
+
+        <address class="footer-address">
+          <p>
+            {siteConfig.address.street}<br />
+            {siteConfig.address.zip} {siteConfig.address.city}
+          </p>
+          <p>
+            Telefon:{' '}
+            <a href={siteConfig.contact.phoneHref}>{siteConfig.contact.phoneDisplay}</a><br />
+            E-Mail:{' '}
+            <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>
+          </p>
+          <p class="footer-meta">
+            Leitung: {siteConfig.leadership}<br />
+            Weiterer Unterrichtsort: {siteConfig.address.secondLocation}
+          </p>
+        </address>
+      </div>
+
+      <!-- Column 2: Navigation -->
+      <nav class="footer-col" aria-label="Footer-Navigation Unterricht">
+        <h2 class="footer-heading">Unterricht &amp; Angebote</h2>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/unterricht/">Unterrichtsangebote</a></li>
+          <li><a href="/mfe/">Musikalische Früherziehung</a></li>
+          <li><a href="/gruppenmusizieren/">Gruppenmusizieren (5–7 Jahre)</a></li>
+          <li><a href="/instrumente/">Instrumental- &amp; Gesangsunterricht</a></li>
+          <li><a href="/ensembles/">Ensembles &amp; Bands</a></li>
+          <li><a href="/workshops/">Workshops</a></li>
+        </ul>
+      </nav>
+
+      <!-- Column 3: Service & Info -->
+      <nav class="footer-col" aria-label="Footer-Navigation Service und Rechtliches">
+        <h2 class="footer-heading">Service &amp; Infos</h2>
+        <ul class="footer-links">
+          <li><a href="/gebuehren/">Gebühren &amp; Bedingungen</a></li>
+          <li><a href="/musikzeitkarte/">Musik-Zeitkarte</a></li>
+          <li><a href="/veeh-harfe/">Veeh-Harfe</a></li>
+          <li><a href="/termine/">Termine &amp; Rückblicke</a></li>
+          <li><a href="/kontakt/">Kontakt</a></li>
+          <li><a href="/barrierefreiheit/">Erklärung zur Barrierefreiheit</a></li>
+          <li><a href="/datenschutz/">Datenschutz</a></li>
+          <li><a href="/kontakt/impressum/">Impressum</a></li>
+        </ul>
+      </nav>
+
+      <!-- Column 4: Downloads & Partners -->
+      <div class="footer-col">
+        <h2 class="footer-heading">Downloads &amp; Partner</h2>
+        <a
+          href={siteConfig.downloads.schuljahresplan.href}
+          class="footer-download"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="footer-download__icon" aria-hidden="true">PDF</span>
+          <span>
+            <strong>{siteConfig.downloads.schuljahresplan.title}</strong>
+            <span class="footer-download__sub">Herunterladen (öffnet in neuem Tab)</span>
+          </span>
+        </a>
+
+        <div class="footer-partners">
+          {siteConfig.partners.map((partner) => (
+            <a
+              href={partner.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="partner-badge"
+              aria-label={`${partner.name} (externer Link, öffnet in neuem Tab)`}
+            >
+              <img src={partner.image} alt={partner.alt} loading="lazy" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {new Date().getFullYear()} {siteConfig.name}, Wangen im Allgäu</p>
+      <ul class="footer-bottom__links">
+        <li><a href="/barrierefreiheit/">Barrierefreiheit</a></li>
+        <li><a href="/datenschutz/">Datenschutz</a></li>
+        <li><a href="/kontakt/impressum/">Impressum</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: #23191d;
+    color: var(--ink-on-dark-muted);
+    padding-top: clamp(3rem, 6vw, 4.5rem);
+    padding-bottom: 2rem;
+    border-top: 4px solid var(--brand);
+  }
+
+  .site-footer a {
+    color: #ffffff;
+    text-decoration-color: rgba(255, 255, 255, 0.45);
+  }
+
+  .site-footer a:hover {
+    color: #ffd8e6;
+    text-decoration-color: #ffd8e6;
+  }
+
+  .site-footer :focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 2.25rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 680px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .footer-grid {
+      grid-template-columns: 1.35fr 1fr 1fr 1.15fr;
+    }
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .footer-brand__logo {
+    background: #ffffff;
+    padding: 0.35rem 0.5rem;
+    border-radius: var(--radius-sm);
+    height: 68px;
+    width: auto;
+  }
+
+  .footer-brand__title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 0.15rem;
+  }
+
+  .footer-brand__claim {
+    font-size: 0.9rem;
+    color: #e8cfd8;
+    margin: 0;
+  }
+
+  .footer-address {
+    font-style: normal;
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .footer-meta {
+    color: #d7c7cd;
+    font-size: 0.9rem;
+  }
+
+  .footer-heading {
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #f3c4d6;
+    margin: 0 0 1rem;
+  }
+
+  .footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.95rem;
+  }
+
+  .footer-links a {
+    display: inline-block;
+    padding-block: 0.15rem;
+    text-decoration: none;
+  }
+
+  .footer-links a:hover {
+    text-decoration: underline;
+  }
+
+  .footer-download {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.9rem 1rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-md);
+    text-decoration: none !important;
+    margin-bottom: 1.25rem;
+  }
+
+  .footer-download:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+
+  .footer-download__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    background: var(--brand);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-download strong {
+    display: block;
+    font-size: 0.95rem;
+    color: #ffffff;
+  }
+
+  .footer-download__sub {
+    display: block;
+    font-size: 0.82rem;
+    color: #e4d4da;
+  }
+
+  .footer-partners {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .partner-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    padding: 0.45rem 0.65rem;
+    border-radius: var(--radius-sm);
+    height: 62px;
+  }
+
+  .partner-badge img {
+    max-height: 46px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .footer-bottom {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+    color: #d7c7cd;
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+
+  .footer-bottom__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-bottom__links a {
+    text-decoration: none;
+  }
+
+  .footer-bottom__links a:hover {
+    text-decoration: underline;
+  }
+</style>

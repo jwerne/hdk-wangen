@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { siteConfig } from '../../data/site';
+---
+
+<BaseLayout
+  title="Erklärung zur Barrierefreiheit"
+  description="Erklärung zur digitalen Barrierefreiheit der Website der Musikschule HAUS DER KÜNSTE Wangen im Allgäu nach WCAG 2.1/2.2 AA und BFSG."
+>
+  <PageHeader
+    eyebrow="Digitale Zugänglichkeit · WCAG 2.1 / 2.2 AA"
+    title="Erklärung zur Barrierefreiheit"
+    lead="Die Musikschule HAUS DER KÜNSTE ist bemüht, ihre Website im Einklang mit dem Barrierefreiheitsstärkungsgesetz (BFSG) sowie den Web Content Accessibility Guidelines (WCAG 2.1 / 2.2, Konformitätsstufe AA) barrierefrei zugänglich zu machen."
+    breadcrumbs={[{ label: 'Barrierefreiheit' }]}
+  />
+
+  <section class="section">
+    <div class="container container--narrow prose">
+      <h2 style="margin-top: 0;">Stand der Vereinbarkeit mit den Anforderungen</h2>
+      <p>
+        Diese Website wurde beim technischen Neuaufbau von Grund auf barrierearm nach den
+        Kriterien der <strong>EN 301 549</strong> und <strong>WCAG 2.1 / 2.2 Level AA</strong>{' '}
+        gestaltet. Zu den umgesetzten Maßnahmen gehören unter anderem:
+      </p>
+      <ul class="check-list">
+        <li>Hohe Farbkontraste (mindestens 4,5:1 für Fließtext und 3:1 für große Texte sowie Bedienelemente).</li>
+        <li>Vollständige Tastaturbedienbarkeit von Hauptnavigation, Untermenüs, Dialogen, Formularen und Fotoansichten inklusive sichtbarer Fokus-Markierung und Sprungmarke („Zum Hauptinhalt springen“).</li>
+        <li>Klare semantische HTML5-Struktur mit eindeutigen Überschriften-Ebenen, Sprachauszeichnung (<code>lang="de"</code>) und sprechenden Alternativtexten für Inhaltsbilder.</li>
+        <li>Barrierefreie Formulare mit eindeutig zugeordneten Beschriftungen, Pflichtfeld-Kennzeichnung und verständlichen Fehlermeldungen für Screenreader.</li>
+        <li>Responsives Layout ohne horizontales Scrollen bei Vergrößerung bis 200 % / 400 % sowie Respektierung der Systemeinstellung für reduzierte Bewegung (<code>prefers-reduced-motion</code>).</li>
+        <li>Datenschutzfreundliche 2-Klick-Lösung für eingebettete YouTube-Videos ohne unerwartetes automatisches Abspielen.</li>
+      </ul>
+
+      <h2>Noch nicht vollständig barrierefreie Inhalte</h2>
+      <p>
+        Einzelne zum Download bereitgestellte ältere PDF-Dokumente (z. B. der Schuljahresplan
+        2026/2027 und der Flyer zur Musik-Zeitkarte) liegen derzeit möglicherweise noch nicht
+        vollständig im barrierefreien PDF/UA-Format vor. Alle wesentlichen Inhalte zur
+        Musik-Zeitkarte und zu den Unterrichtsbedingungen sind daher zusätzlich direkt als
+        barrierefreier Text auf den jeweiligen Webseiten abrufbar.
+      </p>
+      <p>
+        Eingebettete YouTube-Videos von Drittanbietern verfügen teilweise nicht über manuell
+        geprüfte Untertitel oder Audiodeskriptionen.
+      </p>
+
+      <h2>Feedback und Kontaktangaben</h2>
+      <p>
+        Sollten Ihnen Barrieren auf unserer Website auffallen oder benötigen Sie Inhalte aus
+        PDF-Dokumenten in einer anderen, für Sie zugänglichen Form, wenden Sie sich bitte gerne
+        direkt an uns:
+      </p>
+      <div class="notice notice--sage">
+        <p style="margin-bottom: 0.5rem;">
+          <strong>{siteConfig.name}</strong><br />
+          {siteConfig.address.street}, {siteConfig.address.zip} {siteConfig.address.city}
+        </p>
+        <p style="margin: 0;">
+          Telefon: <a href={siteConfig.contact.phoneHref}>{siteConfig.contact.phoneDisplay}</a><br />
+          E-Mail: <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>
+        </p>
+      </div>
+
+      <h2>Stand dieser Erklärung</h2>
+      <p>
+        Diese Erklärung wurde im Zuge des Website-Relaunches erstellt und mittels automatisierter
+        sowie manueller Tastatur- und Kontrastprüfungen überprüft.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

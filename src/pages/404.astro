@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Seite nicht gefunden (404)"
+  description="Die angeforderte Seite wurde leider nicht gefunden. Zurück zur Startseite der Musikschule HAUS DER KÜNSTE Wangen."
+>
+  <section class="section">
+    <div class="container container--narrow" style="text-align: center; padding-block: 3rem;">
+      <span class="eyebrow">Fehler 404</span>
+      <h1>Diese Seite gibt es leider nicht mehr</h1>
+      <p class="lead" style="margin-bottom: 2rem;">
+        Möglicherweise suchen Sie nach einem älteren Archiv-Beitrag oder der Link hat sich
+        geändert. Über die folgenden Links finden Sie direkt zurück zu unseren Angeboten:
+      </p>
+      <div class="btn-group" style="justify-content: center;">
+        <a href="/" class="btn btn--primary">Zur Startseite</a>
+        <a href="/unterricht/" class="btn btn--outline">Unterrichtsangebote</a>
+        <a href="/termine/" class="btn btn--ghost">Aktuelle Termine</a>
+        <a href="/kontakt/" class="btn btn--ghost">Kontakt</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

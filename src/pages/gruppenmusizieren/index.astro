@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import TrialCtaBand from '../../components/TrialCtaBand.astro';
+
+const courses = [
+  {
+    title: 'Flötenkinder',
+    image: '/images/gruppe-floeten.jpg',
+    alt: 'Kinder beim gemeinsamen Blockflötenspiel im Kurs Flötenkinder',
+    text: 'Die Blockflöte ist ein sehr schönes und eigenständiges Instrument, welches auch nicht immer ganz so einfach zu erlernen ist. Trotzdem eignet sie sich auch als „Einstiegsinstrument“ für Kinder, da sie durch ihre Größe recht handlich ist und die Anschaffungskosten relativ gering sind.',
+  },
+  {
+    title: 'Tastenkinder',
+    image: '/images/gruppe-tasten.jpg',
+    alt: 'Kinder an Tasteninstrumenten im Kurs Tastenkinder',
+    text: 'Dieser Kurs bietet einen idealen Einstieg in das Klavier- und Keyboardspiel im Gruppenunterricht. Ganzheitlich und altersgemäß wird neben dem Spielen am Instrument auch das Singen, Trommeln und Tanzen erst in der Gruppe zum Erlebnis.',
+  },
+  {
+    title: 'Gitarrenkinder',
+    image: '/images/gruppe-gitarre.jpg',
+    alt: 'Kinder spielen altersgerecht Gitarre im Kurs Gitarrenkinder',
+    text: 'Spielerisch und auf altersgerechte Weise können Kinder hier schon sehr früh mit dem Gitarrenspiel beginnen. Sie lernen Melodiespiel und Liedbegleitung und bilden musikalische Grundlagen aus.',
+  },
+  {
+    title: 'Kindertrommeln',
+    image: '/images/gruppe-trommeln.jpg',
+    alt: 'Kinder entdecken Rhythmus auf Trommeln und Percussion-Instrumenten',
+    text: 'Mit Trommeln und anderen Percussioninstrumenten erleben die Kinder Rhythmus auf elementare Weise. Die rhythmische Schulung bietet auch eine gute Grundlage für das Erlernen weiterer Instrumente.',
+  },
+];
+
+const elements = [
+  'Singen',
+  'Bewegen nach Musik',
+  'Trommeln',
+  'Formlehre',
+  'Gehörbildung',
+  'Rhythmik',
+  'Harmonisieren',
+  'Noten lesen mit Verständnis',
+  'Komponieren',
+  'Improvisieren',
+  'Ensemblespiel',
+  'Instrument nach Gehör spielen',
+  'Instrument nach Noten spielen',
+  'Liedbegleitung',
+];
+---
+
+<BaseLayout
+  title="Gruppenmusizieren für Kinder (5–7 Jahre)"
+  description="Gruppenmusizieren im HAUS DER KÜNSTE Wangen: Flötenkinder, Tastenkinder, Gitarrenkinder und Kindertrommeln für Kinder von ca. 5 bis 6/7 Jahren."
+>
+  <PageHeader
+    eyebrow="Für Kinder von ca. 5 – 6 / 7 Jahren"
+    title="Gruppenmusizieren"
+    lead="Der ideale, ganzheitliche Einstieg in das Instrumentalspiel – gemeinsam mit Gleichaltrigen musikalische Grundlagen spielerisch entdecken."
+    breadcrumbs={[
+      { label: 'Unterricht', href: '/unterricht/' },
+      { label: 'Gruppenmusizieren' },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid--2">
+        {courses.map((course) => (
+          <article class="card">
+            <div class="card__media">
+              <img src={course.image} alt={course.alt} loading="lazy" />
+            </div>
+            <div class="card__body">
+              <h2>{course.title}</h2>
+              <p>{course.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="gruppen-ziele-heading">
+    <div class="container split">
+      <div>
+        <span class="eyebrow eyebrow--green">Ganzheitliches Konzept</span>
+        <h2 id="gruppen-ziele-heading">Alle Kurse im Gruppenmusizieren …</h2>
+        <ul class="check-list" style="margin-top: 1rem;">
+          <li>bieten einen idealen Einstieg in den späteren Instrumentalunterricht, auch für jedes weitere Instrument,</li>
+          <li>fördern die Gesamtmusikalität und bereiten einen erfolgreichen Unterricht auf allen Instrumenten vor,</li>
+          <li>vermitteln den Schülern ein tiefes Verständnis für die Musik und rüsten sie mit allem aus, was ein vielseitiger Musiker benötigt.</li>
+        </ul>
+
+        <h3 style="margin-top: 2rem;">Folgende Elemente sind Teil des Unterrichts:</h3>
+        <ul class="tag-grid" aria-label="Unterrichtselemente im Gruppenmusizieren">
+          {elements.map((el) => (
+            <li class="tag-pill">{el}</li>
+          ))}
+        </ul>
+
+        <div class="btn-group" style="margin-top: 1.75rem;">
+          <a href="/gebuehren/" class="btn btn--outline">Gebühren &amp; Bedingungen</a>
+        </div>
+      </div>
+
+      <figure class="photo-frame" style="margin: 0; aspect-ratio: 4 / 3;">
+        <img
+          src="/images/gruppe-alle.jpg"
+          alt="Kinder musizieren gemeinsam in einer Gruppe im Haus der Künste"
+          loading="lazy"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <TrialCtaBand />
+</BaseLayout>
+
+<style>
+  .tag-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .tag-pill {
+    padding: 0.42rem 0.9rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+</style>

@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import TrialCtaBand from '../../components/TrialCtaBand.astro';
+import { feeCategories } from '../../data/content';
+import { siteConfig } from '../../data/site';
+---
+
+<BaseLayout
+  title="Gebühren & Bedingungen"
+  description="Monatliche Unterrichtsgebühren, Familienermäßigung (10 %), Sozialfonds, kommunale Zuschüsse und AGB der Musikschule HAUS DER KÜNSTE Wangen."
+>
+  <PageHeader
+    eyebrow="Transparent & fair · Stand Herbst 2025"
+    title="Unterrichtsgebühren & Bedingungen"
+    lead="Die Preise gelten für Neuanmeldungen ab September 2025 (ansonsten ab November 2025). Alle Angaben ohne Gewähr."
+    breadcrumbs={[
+      { label: 'Unterricht', href: '/unterricht/' },
+      { label: 'Gebühren & Bedingungen' },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="fees-layout">
+        <div class="fees-tables">
+          <h2 class="sr-only">Monatliche Unterrichtsgebühren nach Angebot</h2>
+          {feeCategories.map((cat) => (
+            <div class="table-wrap">
+              <table class="data-table">
+                <caption>
+                  {cat.title}
+                  {cat.subtitle && <span class="caption-sub">{cat.subtitle}</span>}
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Unterrichtsform</th>
+                    <th scope="col">Dauer</th>
+                    <th scope="col">Monatsgebühr</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {cat.rows.map((row) => (
+                    <tr>
+                      <th scope="row" style="font-weight: 600;">{row.label}</th>
+                      <td>{row.duration}</td>
+                      <td class="price">{row.price}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ))}
+
+          <div class="notice notice--rose">
+            <h3 style="margin-bottom: 0.45rem;">Sondertarife &amp; Geschenkidee: Musik-Zeitkarte</h3>
+            <p>
+              Für Erwachsene, die z. B. aus beruflichen Gründen keine regelmäßigen Termine
+              wahrnehmen können, gibt es flexible Sondertarife oder die{' '}
+              <a href="/musikzeitkarte/"><strong>Musik-Zeitkarte für Erwachsene</strong></a>{' '}
+              für einzelne flexible Termine – auch als Geschenk-Gutschein erhältlich.
+            </p>
+          </div>
+        </div>
+
+        <aside class="fees-sidebar" aria-label="Zusatzinformationen zu Gebühren und Ermäßigungen">
+          <figure class="photo-frame" style="margin: 0 0 1.25rem; aspect-ratio: 4 / 3;">
+            <img
+              src="/images/gebuehren-hero.jpg"
+              alt="Unterrichtsatmosphäre in der Musikschule Haus der Künste"
+              loading="lazy"
+            />
+          </figure>
+
+          <div class="notice notice--gold" style="margin-bottom: 1.25rem;">
+            <h3>10 % Familienermäßigung</h3>
+            <p>
+              Werden zwei oder mehr Personen aus einer Familie unterrichtet, erhält{' '}
+              <strong>jede Person 10 % Ermäßigung</strong>.
+            </p>
+          </div>
+
+          <div class="notice notice--sage" style="margin-bottom: 1.25rem;">
+            <h3>Sozialfonds</h3>
+            <p>
+              Im HAUS DER KÜNSTE gibt es einen Sozialfonds, aus dem Kinder aus finanziell
+              schwachen Familien unterstützt werden können. Sprechen Sie uns vertrauensvoll an.
+            </p>
+          </div>
+
+          <div class="notice">
+            <h3>Gemeindezuschüsse</h3>
+            <p>
+              Die Musikschule Haus der Künste erhält selbst keine Zuschüsse. Kinder aus den
+              umliegenden Gemeinden <strong>Vogt, Hergatz und Hergensweiler</strong> erhalten aber
+              auf Antrag einen direkten Zuschuss zum Musikunterricht von ihrer jeweiligen Gemeinde.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Price calculation & AGB -->
+  <section class="section section--surface" aria-labelledby="agb-heading">
+    <div class="container container--narrow prose">
+      <span class="eyebrow">Wichtige Hinweise</span>
+      <h2 id="agb-heading" style="margin-top: 0;">Hinweis zur Preisberechnung</h2>
+      <p>
+        Alle Preise sind Monatspreise, die sich als <strong>1/12 Anteil einer Jahresgebühr</strong>{' '}
+        verstehen. Der Unterricht findet über das Schuljahr verteilt in der Regel an{' '}
+        <strong>36 wöchentlichen Terminen</strong> statt.
+      </p>
+      <p>
+        Das bedeutet: Eine Monatsrate entspricht jeweils dem Beitrag für 3 Unterrichtseinheiten.
+        Die Monatsrate im August ist daher ein regulärer Teil der vollständigen Jahreszahlung und
+        kein zusätzlicher Ferienbeitrag.
+      </p>
+
+      <h2>Auszug aus den Allgemeinen Geschäftsbedingungen (AGB)</h2>
+      <p>
+        Der Unterricht findet als Einzelunterricht oder als Gruppenunterricht statt. Der Unterricht
+        findet grundsätzlich an den im{' '}
+        <a href={siteConfig.downloads.schuljahresplan.href} target="_blank" rel="noopener noreferrer">
+          Schuljahresplan des Haus der Künste (PDF)
+        </a>{' '}
+        festgelegten Tagen statt, der sich an den Ferien der allgemeinbildenden Schulen in Wangen
+        orientiert. An gesetzlichen Feiertagen und in den Schulferien findet grundsätzlich kein
+        Unterricht statt. Ein Schuljahr beginnt am 1. September und endet am 31. August des
+        Folgejahres.
+      </p>
+      <p>
+        Die erste Unterrichtsstunde ist eine kostenlose Probestunde. Ab der zweiten Stunde tritt der
+        Unterrichtsvertrag in Kraft und ist somit bindend. Die ersten 6 Unterrichtstermine gelten
+        als Probezeit, innerhalb derer das Unterrichtsverhältnis von beiden Seiten mit einer Frist
+        von 4 Werktagen bis zur nächsten Unterrichtsstunde gekündigt werden kann.
+      </p>
+      <p>
+        Der Unterrichtsvertrag wird auf unbestimmte Zeit geschlossen und kann zu jedem Monatsende
+        unter Einhaltung einer Kündigungsfrist von 1 Monat durch beide Seiten gelöst werden. Bei
+        Kündigung des Unterrichtsvertrags werden die im laufenden Schuljahr erhaltenen
+        Unterrichtseinheiten mit den bezahlten Monatsraten des aktuellen Schuljahres verrechnet.
+      </p>
+    </div>
+  </section>
+
+  <TrialCtaBand />
+</BaseLayout>
+
+<style>
+  .fees-layout {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 960px) {
+    .fees-layout {
+      grid-template-columns: 1.45fr 0.85fr;
+    }
+  }
+
+  .fees-tables {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .caption-sub {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    margin-top: 0.2rem;
+  }
+</style>

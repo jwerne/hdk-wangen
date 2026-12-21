@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import TrialCtaBand from '../../components/TrialCtaBand.astro';
+import { unterrichtCards } from '../../data/content';
+---
+
+<BaseLayout
+  title="Unterrichtsangebote"
+  description="Alle Unterrichtsangebote der Musikschule HAUS DER KÜNSTE in Wangen und Vogt: Musikalische Früherziehung, Gruppenmusizieren, Instrumental- & Gesangsunterricht, Ensembles & Workshops."
+>
+  <PageHeader
+    eyebrow="Unterricht in Wangen & Vogt"
+    title="Unterrichtsangebote"
+    lead="Vom allerersten spielerischen Kontakt mit Rhythmus und Klang bis zum individuellen Einzelunterricht, Ensemble- und Bandspiel – bei uns ist für jedes Alter das Richtige dabei."
+    breadcrumbs={[{ label: 'Unterricht' }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid--2">
+        {unterrichtCards.map((card) => (
+          <article class="card card--interactive">
+            <div class="card__media">
+              <img src={card.image} alt={card.imageAlt} loading="lazy" />
+            </div>
+            <div class="card__body">
+              <span class="eyebrow eyebrow--green" style="margin-bottom: 0.35rem;">{card.age}</span>
+              <h2>{card.title}</h2>
+              <p>{card.description}</p>
+              <div class="card__footer">
+                <a href={card.href} class="btn btn--primary btn--sm">
+                  Infos zu {card.title}
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaser for Workshops & Gebühren -->
+  <section class="section section--surface" aria-labelledby="workshops-teaser-heading">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Ergänzende Angebote</span>
+        <h2 id="workshops-teaser-heading">Musikalische Workshops &amp; Gebühren</h2>
+        <p>
+          Neben dem laufenden Unterricht bieten wir regelmäßig inspirierende Workshops an –
+          darunter Djembé / Trommeln, Veeh-Harfen-Schnupperkurse sowie Didgeridoo und Zirkularatmung.
+        </p>
+        <div class="btn-group" style="margin-top: 1.25rem;">
+          <a href="/workshops/" class="btn btn--secondary">Zu den Workshops</a>
+          <a href="/gebuehren/" class="btn btn--outline">Gebühren &amp; Bedingungen</a>
+          <a href="/musikzeitkarte/" class="btn btn--ghost">Musik-Zeitkarte</a>
+        </div>
+      </div>
+
+      <figure class="photo-frame" style="margin: 0; aspect-ratio: 16 / 10;">
+        <img
+          src="/images/workshops-teaser.jpg"
+          alt="Musikalische Workshops im Haus der Künste"
+          loading="lazy"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <TrialCtaBand />
+</BaseLayout>

@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { zeitkartePrices } from '../../data/content';
+import { siteConfig } from '../../data/site';
+---
+
+<BaseLayout
+  title="Musik-Zeitkarte für Erwachsene"
+  description="Flexibler Musikunterricht für Erwachsene mit der Musik-Zeitkarte im HAUS DER KÜNSTE Wangen: ab 90 Minuten in 5-Minuten-Schritten, auch als Geschenk-Gutschein."
+>
+  <PageHeader
+    eyebrow="Auch als Geschenk-Gutschein erhältlich"
+    title="Musik-Zeitkarte"
+    lead="Flexibler Musikunterricht für Erwachsene – ohne festen wöchentlichen Termin, individuell mit Ihrer Lehrkraft vereinbar."
+    breadcrumbs={[{ label: 'Musik-Zeitkarte' }]}
+  />
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <h2>Flexibel musizieren – ganz nach Ihrem Zeitplan</h2>
+        <p>
+          Nicht jeder hat die Möglichkeit, einen festen wöchentlichen Unterrichtstermin
+          wahrzunehmen. Das HAUS DER KÜNSTE bietet mit der Musik-Zeitkarte eine flexible Lösung
+          für Erwachsene an.
+        </p>
+        <ul class="check-list" style="margin: 1.25rem 0;">
+          <li>Der Unterrichtstermin und die jeweilige Dauer können individuell mit dem Lehrer / der Lehrerin vereinbart werden.</li>
+          <li>Die Musik-Zeitkarte kann für eine selbst zu bestimmende Minutenzahl (ab 90 Minuten in 5-Minuten-Schritten) gekauft werden.</li>
+          <li>Die Unterrichtstermine können auch bei verschiedenen Lehrkräften eingelöst werden, sofern dies zeitlich vereinbar ist.</li>
+        </ul>
+
+        <div class="btn-group" style="margin-top: 1.5rem;">
+          <a
+            href={siteConfig.downloads.musikZeitkarte.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--secondary"
+          >
+            Flyer Musik-Zeitkarte (PDF)
+          </a>
+          <button type="button" class="btn btn--primary" data-open-dialog="dialog-kontakt">
+            Musik-Zeitkarte anfragen
+          </button>
+        </div>
+      </div>
+
+      <div class="zk-gallery">
+        <figure class="photo-frame" style="margin: 0; grid-column: 1 / -1; aspect-ratio: 16 / 9;">
+          <img src="/images/zeitkarte-1.jpg" alt="Erwachsene beim flexiblen Instrumentalunterricht mit der Musik-Zeitkarte" loading="lazy" />
+        </figure>
+        <figure class="photo-frame" style="margin: 0; aspect-ratio: 4 / 3;">
+          <img src="/images/zeitkarte-2.jpg" alt="Einzelunterricht am Instrument" loading="lazy" />
+        </figure>
+        <figure class="photo-frame" style="margin: 0; aspect-ratio: 4 / 3;">
+          <img src="/images/zeitkarte-3.jpg" alt="Musizieren in entspannter Atmosphäre im Haus der Künste" loading="lazy" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Tables -->
+  <section class="section section--surface" aria-labelledby="zk-preise-heading">
+    <div class="container">
+      <span class="eyebrow">Stand: September 2025</span>
+      <h2 id="zk-preise-heading">Preise der Musik-Zeitkarte</h2>
+      <p class="lead" style="margin-bottom: 1.75rem;">
+        Zeiteinteilung in Absprache mit der Lehrkraft · weitere Pakete auf Anfrage.
+      </p>
+
+      <div class="grid grid--2">
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Instrumentalunterricht</caption>
+            <thead>
+              <tr>
+                <th scope="col">Paket</th>
+                <th scope="col">Beispiel-Aufteilung</th>
+                <th scope="col">Preis</th>
+              </tr>
+            </thead>
+            <tbody>
+              {zeitkartePrices.instrumental.map((row) => (
+                <tr>
+                  <th scope="row" style="font-weight: 600;">{row.minutes}</th>
+                  <td>{row.split}</td>
+                  <td class="price">{row.price}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Gesangsunterricht</caption>
+            <thead>
+              <tr>
+                <th scope="col">Paket</th>
+                <th scope="col">Beispiel-Aufteilung</th>
+                <th scope="col">Preis</th>
+              </tr>
+            </thead>
+            <tbody>
+              {zeitkartePrices.gesang.map((row) => (
+                <tr>
+                  <th scope="row" style="font-weight: 600;">{row.minutes}</th>
+                  <td>{row.split}</td>
+                  <td class="price">{row.price}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="notice notice--gold" style="margin-top: 1.5rem;">
+        <strong>Bitte beachten Sie:</strong> Beim Kauf einer Musik-Zeitkarte ist eine kostenlose
+        Probestunde nicht möglich.
+      </div>
+    </div>
+  </section>
+
+  <!-- AGB directly accessible (formerly hidden inside Popup 27) -->
+  <section class="section" aria-labelledby="zk-agb-heading">
+    <div class="container container--narrow prose">
+      <span class="eyebrow">Vertragsbedingungen</span>
+      <h2 id="zk-agb-heading" style="margin-top: 0;">
+        Allgemeine Geschäftsbedingungen für die Musik-Zeitkarte
+      </h2>
+      <ol class="agb-list">
+        {zeitkartePrices.agb.map((clause) => (
+          <li>{clause}</li>
+        ))}
+      </ol>
+
+      <div class="btn-group" style="margin-top: 2rem;">
+        <button type="button" class="btn btn--primary" data-open-dialog="dialog-kontakt">
+          Jetzt per Kontaktformular anfragen
+        </button>
+        <a href={siteConfig.contact.phoneHref} class="btn btn--outline">
+          Anrufen: {siteConfig.contact.phoneDisplay}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .zk-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .agb-list {
+    display: grid;
+    gap: 0.75rem;
+    padding-left: 1.4rem;
+  }
+</style>

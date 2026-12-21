@@ -1,0 +1,497 @@
+---
+import { mainNavigation, siteConfig } from '../data/site';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function isActive(href: string, children?: { href: string }[]) {
+  if (href === '/') return currentPath === '/';
+  if (currentPath === href) return true;
+  if (children) return children.some((c) => currentPath === c.href);
+  return false;
+}
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="brand" aria-label={`${siteConfig.name} – zur Startseite`}>
+      <img
+        src="/images/logo-hdk.png"
+        alt=""
+        width="46"
+        height="85"
+        class="brand__logo"
+        aria-hidden="true"
+      />
+      <span class="brand__text">
+        <span class="brand__kicker">Musikschule</span>
+        <span class="brand__name">HAUS DER KÜNSTE</span>
+        <span class="brand__sub">Wangen &amp; Vogt</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <ul class="nav-list">
+        {mainNavigation.map((item, idx) => {
+          const active = isActive(item.href, item.children);
+          const menuId = `submenu-${idx}`;
+          return (
+            <li class:list={['nav-item', { 'nav-item--has-dropdown': !!item.children }]}>
+              <div class="nav-item__row">
+                <a
+                  href={item.href}
+                  class:list={['nav-link', { 'is-active': active }]}
+                  aria-current={currentPath === item.href ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+                {item.children && (
+                  <button
+                    type="button"
+                    class="nav-dropdown-btn"
+                    aria-expanded="false"
+                    aria-controls={menuId}
+                    aria-label={`Untermenü ${item.label} umschalten`}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path
+                        d="M5 7.5L10 12.5L15 7.5"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                )}
+              </div>
+
+              {item.children && (
+                <ul id={menuId} class="dropdown-menu" hidden>
+                  {item.children.map((child) => (
+                    <li>
+                      <a
+                        href={child.href}
+                        class:list={['dropdown-link', { 'is-active': currentPath === child.href }]}
+                        aria-current={currentPath === child.href ? 'page' : undefined}
+                      >
+                        <span class="dropdown-link__title">{child.label}</span>
+                        {child.description && (
+                          <span class="dropdown-link__desc">{child.description}</span>
+                        )}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <button
+        type="button"
+        class="btn btn--primary btn--sm header-cta"
+        data-open-dialog="dialog-probestunde"
+      >
+        Probestunde
+      </button>
+
+      <button
+        type="button"
+        class="mobile-toggle"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-navigation"
+        aria-label="Menü öffnen"
+      >
+        <svg class="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <span class="mobile-toggle__label">Menü</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav
+    id="mobile-navigation"
+    class="mobile-nav"
+    aria-label="Mobile Navigation"
+    hidden
+  >
+    <div class="container mobile-nav__inner">
+      <ul class="mobile-nav__list">
+        {mainNavigation.map((item) => (
+          <li class="mobile-nav__group">
+            <a
+              href={item.href}
+              class:list={['mobile-nav__link', { 'is-active': currentPath === item.href }]}
+              aria-current={currentPath === item.href ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+            {item.children && (
+              <ul class="mobile-nav__sublist">
+                {item.children.map((child) => (
+                  <li>
+                    <a
+                      href={child.href}
+                      class:list={['mobile-nav__sublink', { 'is-active': currentPath === child.href }]}
+                      aria-current={currentPath === child.href ? 'page' : undefined}
+                    >
+                      {child.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+
+      <div class="mobile-nav__cta">
+        <button
+          type="button"
+          class="btn btn--primary"
+          data-open-dialog="dialog-probestunde"
+          style="width: 100%;"
+        >
+          Kostenlose Probestunde anfragen
+        </button>
+        <a href={siteConfig.contact.phoneHref} class="btn btn--outline" style="width: 100%;">
+          Anrufen: {siteConfig.contact.phoneDisplay}
+        </a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 14px rgba(30, 27, 26, 0.04);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 78px;
+    padding-block: 0.5rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+
+  .brand:hover {
+    color: var(--brand);
+  }
+
+  .brand__logo {
+    width: auto;
+    height: 58px;
+    object-fit: contain;
+  }
+
+  .brand__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.12;
+  }
+
+  .brand__kicker {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+
+  .brand__name {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: -0.01em;
+  }
+
+  .brand__sub {
+    font-size: 0.78rem;
+    color: var(--ink-secondary);
+    font-weight: 500;
+  }
+
+  /* Desktop Navigation */
+  .main-nav {
+    display: none;
+  }
+
+  @media (min-width: 1020px) {
+    .main-nav {
+      display: block;
+    }
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-item {
+    position: relative;
+  }
+
+  .nav-item__row {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+  }
+
+  .nav-link:hover,
+  .nav-link.is-active {
+    color: var(--brand);
+    background: var(--brand-tint);
+  }
+
+  .nav-dropdown-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 44px;
+    margin-left: -4px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--ink-secondary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  .nav-dropdown-btn:hover {
+    color: var(--brand);
+    background: var(--brand-tint);
+  }
+
+  .nav-dropdown-btn[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+
+  .nav-dropdown-btn svg {
+    transition: transform 0.18s ease;
+  }
+
+  .dropdown-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 310px;
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    z-index: 200;
+  }
+
+  .nav-item:last-child .dropdown-menu {
+    left: auto;
+    right: 0;
+    min-width: 220px;
+  }
+
+  .dropdown-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .dropdown-link:hover,
+  .dropdown-link.is-active {
+    background: var(--brand-tint);
+    color: var(--brand);
+  }
+
+  .dropdown-link__title {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .dropdown-link__desc {
+    font-size: 0.83rem;
+    color: var(--ink-secondary);
+    line-height: 1.35;
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .header-cta {
+    display: none;
+  }
+
+  @media (min-width: 560px) {
+    .header-cta {
+      display: inline-flex;
+    }
+  }
+
+  .mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0.5rem 0.85rem;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+
+  .mobile-toggle:hover {
+    background: var(--brand-tint);
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+
+  .mobile-toggle .icon-close {
+    display: none;
+  }
+
+  .mobile-toggle[aria-expanded='true'] .icon-menu {
+    display: none;
+  }
+
+  .mobile-toggle[aria-expanded='true'] .icon-close {
+    display: block;
+  }
+
+  @media (min-width: 1020px) {
+    .mobile-toggle {
+      display: none;
+    }
+  }
+
+  /* Mobile Drawer */
+  .mobile-nav {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    max-height: calc(100vh - 78px);
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .mobile-nav__inner {
+    padding-block: 1.25rem 1.75rem;
+  }
+
+  .mobile-nav__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .mobile-nav__link {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 0.55rem 0.75rem;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+  }
+
+  .mobile-nav__link.is-active,
+  .mobile-nav__link:hover {
+    background: var(--brand-tint);
+    color: var(--brand);
+  }
+
+  .mobile-nav__sublist {
+    list-style: none;
+    margin: 0.1rem 0 0.5rem 1rem;
+    padding: 0 0 0 0.85rem;
+    border-left: 2px solid var(--border);
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .mobile-nav__sublink {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+  }
+
+  .mobile-nav__sublink.is-active,
+  .mobile-nav__sublink:hover {
+    color: var(--brand);
+    background: var(--brand-tint);
+  }
+
+  .mobile-nav__cta {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    display: grid;
+    gap: 0.75rem;
+  }
+</style>

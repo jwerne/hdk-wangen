@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import TrialCtaBand from '../../components/TrialCtaBand.astro';
+---
+
+<BaseLayout
+  title="Ensembles & Bands"
+  description="Gemeinsam musizieren im HAUS DER KÜNSTE Wangen & Vogt: Folk-Ensembles Saitenwind und Vogter Musikusse, Veeh-Harfen-Ensembles und Rockband."
+>
+  <PageHeader
+    eyebrow="Gemeinsam mehrstimmig musizieren"
+    title="Ensembles & Bands"
+    lead="Musik macht zusammen noch mehr Freude – von Barock und Folk über harmonische Veeh-Harfen-Klänge bis zu kraftvollen Rocksongs in der Band."
+    breadcrumbs={[
+      { label: 'Unterricht', href: '/unterricht/' },
+      { label: 'Ensembles & Bands' },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <span class="eyebrow eyebrow--green">Blockflöten, Querflöte, Gitarre, Geige, Bratsche, Kontrabass, Harfe, Klavier, Percussion …</span>
+        <h2>Folk-Ensemble</h2>
+        <p>
+          Wir studieren Stücke von Barock über Klassik bis zu moderner Musik ein, die wir dann
+          auch zu verschiedenen Anlässen aufführen werden.
+        </p>
+        <div class="notice notice--sage" style="margin-top: 1rem;">
+          <strong>Momentan gibt es die Folk-Ensembles:</strong><br />
+          Saitenwind in Wangen &amp; Vogter Musikusse
+        </div>
+      </div>
+      <figure class="photo-frame" style="margin: 0; aspect-ratio: 4 / 3;">
+        <img
+          src="/images/ensemble-folk.jpg"
+          alt="Das Folk-Ensemble Saitenwind bei einem gemeinsamen Auftritt"
+          loading="lazy"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container split split--reverse">
+      <div>
+        <span class="eyebrow">Für Veeh-Harfen-SpielerInnen jeden Alters</span>
+        <h2>Veeh-Harfen-Ensemble</h2>
+        <p>
+          Da die Veeh-Harfe sehr leicht zu lernen ist, können Sie schon bald im Ensemble spielen.
+          Im mehrstimmigen Spiel klingen die Veeh-Harfen besonders schön, außerdem macht es einfach
+          Spaß, in der Gruppe zu musizieren.
+        </p>
+        <p>
+          Im Haus der Künste gibt es mehrere Veeh-Harfen-Ensembles, die einmal im Monat proben.
+        </p>
+        <div class="btn-group" style="margin-top: 1.25rem;">
+          <a href="/veeh-harfe/" class="btn btn--outline btn--sm">Mehr zur Veeh-Harfe</a>
+        </div>
+      </div>
+      <figure class="photo-frame" style="margin: 0; aspect-ratio: 4 / 3;">
+        <img
+          src="/images/ensemble-veeh.jpg"
+          alt="Musikerinnen und Musiker spielen gemeinsam im Veeh-Harfen-Ensemble"
+          loading="lazy"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <span class="eyebrow eyebrow--green">Für Gesang, E-Gitarre, E-Bass, Keyboard, Schlagzeug</span>
+        <h2>Rockband</h2>
+        <p>
+          Ihr solltet zumindest über Grundkenntnisse an eurem Instrument verfügen. Wir spielen
+          bekannte Rocksongs und später vielleicht auch eigene Kompositionen.
+        </p>
+        <p>
+          Ziel ist es, eine Grundlage für die Bandarbeit zu bekommen, um später alleine
+          weiterproben zu können und Spaß am gemeinsamen Musizieren zu erleben.
+        </p>
+        <div class="btn-group" style="margin-top: 1.25rem;">
+          <a href="/gebuehren/" class="btn btn--outline btn--sm">Gebühren &amp; Bedingungen</a>
+        </div>
+      </div>
+      <figure class="photo-frame" style="margin: 0; aspect-ratio: 4 / 3;">
+        <img
+          src="/images/ensemble-rockband.jpg"
+          alt="Rockband der Musikschule Haus der Künste auf der Bühne"
+          loading="lazy"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <TrialCtaBand />
+</BaseLayout>

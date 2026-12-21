@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import TrialCtaBand from '../../components/TrialCtaBand.astro';
+---
+
+<BaseLayout
+  title="Musikalische Früherziehung (MFE)"
+  description="Musikalische Früherziehung im HAUS DER KÜNSTE Wangen: Musik-Kängurus ab 1½ Jahren mit Elternteil und Musikalische Früherziehung ab 3 Jahren ohne Leistungsdruck."
+>
+  <PageHeader
+    eyebrow="Frühe musikalische Förderung"
+    title="Musikalische Früherziehung"
+    lead="Mit möglichst vielen Sinnen Musik erleben – ohne Lernstress oder Leistungsdruck, dafür mit viel Freude an Bewegung, Klang und Gemeinschaft."
+    breadcrumbs={[
+      { label: 'Unterricht', href: '/unterricht/' },
+      { label: 'Musikalische Früherziehung' },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <span class="eyebrow eyebrow--green">Für Kinder ab 1½ Jahren</span>
+        <h2>Musik-Kängurus</h2>
+        <p>
+          Gemeinsam mit einem Elternteil erleben die Kinder durch Singen, Tanzen,
+          Instrumente spielen und verschiedene Materialien den ersten Einstieg in die
+          fantastische Welt der Töne und Rhythmen.
+        </p>
+        <p>
+          Die Eltern erhalten wertvolle Anregungen für das gemeinsame Musizieren zu Hause.
+        </p>
+      </div>
+      <figure class="photo-frame" style="margin: 0; aspect-ratio: 4 / 3;">
+        <img
+          src="/images/mfe-kaengurus.jpg"
+          alt="Kleinkinder und Eltern beim gemeinsamen Musizieren in der Gruppe Musik-Kängurus"
+          loading="lazy"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container split split--reverse">
+      <div>
+        <span class="eyebrow">Für Kinder ab 3 Jahren</span>
+        <h2>Musikalische Früherziehung</h2>
+        <p>
+          Ohne Lernstress oder Leistungsdruck können die Kinder mit möglichst vielen Sinnen
+          Musik erleben und musikalische Grunderfahrungen sammeln. Die musikalischen
+          Ausdrucksmöglichkeiten werden durch Spiel und Bewegung entwickelt und vertieft.
+        </p>
+        <p>
+          Musikalische Früherziehung fördert sowohl die Gesamtentwicklung jedes Kindes als auch
+          soziales Lernen durch Begegnung mit anderen Kindern in der Gruppe. Im Vordergrund steht
+          die Freude an der Musik, die eine Grundlage für ein späteres Wunschinstrument darstellt.
+        </p>
+        <div class="btn-group" style="margin-top: 1.4rem;">
+          <a href="/gebuehren/" class="btn btn--outline">Gebühren &amp; Bedingungen</a>
+          <a href="/gruppenmusizieren/" class="btn btn--ghost">Weiterführend: Gruppenmusizieren (5–7 Jahre)</a>
+        </div>
+      </div>
+      <figure class="photo-frame" style="margin: 0; aspect-ratio: 4 / 3;">
+        <img
+          src="/images/mfe-kinder.jpg"
+          alt="Kinder ab 3 Jahren spielen gemeinsam Rhythmus- und Orff-Instrumente in der Musikalischen Früherziehung"
+          loading="lazy"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <TrialCtaBand />
+</BaseLayout>

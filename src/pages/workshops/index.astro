@@ -1,0 +1,258 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { workshops2027, workshopConditions } from '../../data/content';
+---
+
+<BaseLayout
+  title="Musikalische Workshops 2027"
+  description="Workshops im HAUS DER KÜNSTE Wangen: Djembe / Trommel-Workshop, Veeh-Harfen Schnupperkurs und Didgeridoo & Zirkularatmung. Jetzt online anmelden!"
+>
+  <PageHeader
+    eyebrow="Aktuelle Kurse & Schnupperangebote"
+    title="Musikalische Workshops 2027"
+    lead="Kompakt, praxisnah und offen für alle Neugierigen – ob afrikanische Rhythmen auf der Djembé, sanfte Klänge auf der Veeh-Harfe oder Zirkularatmung am Didgeridoo."
+    breadcrumbs={[
+      { label: 'Unterricht', href: '/unterricht/' },
+      { label: 'Workshops' },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="workshop-stack">
+        {workshops2027.map((ws) => (
+          <article class="workshop-card" aria-labelledby={`ws-${ws.id}`}>
+            <div class="workshop-card__media">
+              <img src={ws.image} alt={ws.imageAlt} loading="lazy" />
+            </div>
+
+            <div class="workshop-card__content">
+              <span class="eyebrow eyebrow--green" style="margin-bottom: 0.35rem;">{ws.schedule}</span>
+              <h2 id={`ws-${ws.id}`}>{ws.title}</h2>
+              <p class="workshop-card__sub">{ws.subtitle}</p>
+              <p>{ws.summary}</p>
+
+              <dl class="workshop-meta">
+                <div>
+                  <dt>Kosten</dt>
+                  <dd>{ws.cost}</dd>
+                </div>
+                <div>
+                  <dt>Teilnehmer</dt>
+                  <dd>{ws.participants}</dd>
+                </div>
+                <div>
+                  <dt>Leitung</dt>
+                  <dd>{ws.instructor}</dd>
+                </div>
+                <div>
+                  <dt>Leihinstrument</dt>
+                  <dd>{ws.rentalNote}</dd>
+                </div>
+              </dl>
+
+              <details class="ws-details">
+                <summary>Ausführliche Beschreibung &amp; Schwerpunkte anzeigen</summary>
+                <div class="ws-details__body">
+                  {ws.details.map((p) => <p>{p}</p>)}
+                  {ws.highlights && (
+                    <>
+                      <h3>Schwerpunkte</h3>
+                      <ul class="check-list">
+                        {ws.highlights.map((h) => <li>{h}</li>)}
+                      </ul>
+                    </>
+                  )}
+                  {ws.instructorLinks && (
+                    <p style="margin-top: 1rem;">
+                      Mehr zum Dozenten:{' '}
+                      {ws.instructorLinks.map((lnk) => (
+                        <a href={lnk.href} target="_blank" rel="noopener noreferrer">{lnk.label}</a>
+                      ))}
+                    </p>
+                  )}
+                </div>
+              </details>
+
+              <div class="btn-group" style="margin-top: 1.25rem;">
+                <button
+                  type="button"
+                  class="btn btn--primary btn--sm"
+                  data-open-dialog="dialog-workshop"
+                  data-prefill-field="workshop"
+                  data-prefill-value={ws.title}
+                >
+                  Für diesen Workshop anmelden
+                </button>
+                {ws.extraLink && (
+                  <a href={ws.extraLink.href} class="btn btn--outline btn--sm">
+                    {ws.extraLink.label}
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="notice notice--gold" style="margin-top: 2.5rem;">
+        <h2 style="font-size: 1.25rem;">Anmeldebedingungen für Workshops</h2>
+        <ul style="margin: 0.75rem 0 0; padding-left: 1.25rem;">
+          {workshopConditions.map((c) => <li>{c}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Accessible Workshop Registration Modal -->
+  <dialog id="dialog-workshop" class="hdk-dialog" aria-labelledby="dialog-workshop-title">
+    <div class="dialog__header">
+      <div>
+        <span class="eyebrow">Verbindliche Anmeldung</span>
+        <h2 id="dialog-workshop-title" class="dialog__title">Workshop-Anmeldung</h2>
+      </div>
+      <button type="button" class="dialog__close" data-close-dialog aria-label="Dialog schließen">
+        &times;
+      </button>
+    </div>
+
+    <div class="dialog__body">
+      <form class="form-grid form-grid--2 js-hdk-form" data-form-subject="Workshop-Anmeldung hdk-wangen.de" novalidate>
+        <div class="form-field form-field--full">
+          <label for="ws-name">Name und Alter <span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="ws-name" name="name_alter" type="text" required autocomplete="name" aria-describedby="ws-name-err" />
+          <span id="ws-name-err" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="ws-email">E-Mail <span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="ws-email" name="email" type="email" required autocomplete="email" aria-describedby="ws-email-err" />
+          <span id="ws-email-err" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="ws-telefon">Telefon <span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="ws-telefon" name="telefon" type="tel" required autocomplete="tel" aria-describedby="ws-telefon-err" />
+          <span id="ws-telefon-err" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-field form-field--full">
+          <label for="ws-select">Workshop <span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="ws-select" name="workshop" type="text" required placeholder="z. B. Djembe / Trommel-Workshop" aria-describedby="ws-select-err" />
+          <span id="ws-select-err" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-field form-field--full">
+          <label for="ws-nachricht">Ihre Nachricht (z. B. Bedarf an Leihinstrument)</label>
+          <textarea id="ws-nachricht" name="nachricht" placeholder="Bitte geben Sie hier an, ob Sie ein Leihinstrument benötigen."></textarea>
+        </div>
+
+        <div class="form-field form-field--full">
+          <label class="checkbox-field" for="ws-dsgvo">
+            <input id="ws-dsgvo" name="dsgvo" type="checkbox" required aria-describedby="ws-dsgvo-err" />
+            <span>
+              <span class="required-mark" aria-hidden="true">*</span> Ich akzeptiere die Anmeldebedingungen und stimme der <a href="/datenschutz/">Datenschutzerklärung</a> zu.
+            </span>
+          </label>
+          <span id="ws-dsgvo-err" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-field form-field--full">
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="form-field form-field--full">
+          <button type="submit" class="btn btn--primary">Workshop-Anmeldung absenden</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+</BaseLayout>
+
+<style>
+  .workshop-stack {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .workshop-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 860px) {
+    .workshop-card {
+      grid-template-columns: 340px 1fr;
+    }
+  }
+
+  .workshop-card__media {
+    background: var(--surface-alt);
+    min-height: 240px;
+  }
+
+  .workshop-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .workshop-card__content {
+    padding: clamp(1.4rem, 3vw, 2.2rem);
+  }
+
+  .workshop-card__sub {
+    font-weight: 600;
+    color: var(--ink-secondary);
+    margin-bottom: 0.9rem;
+  }
+
+  .workshop-meta {
+    display: grid;
+    gap: 0.75rem 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    margin: 1.25rem 0;
+    padding: 1rem 1.2rem;
+    background: var(--bg);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+  }
+
+  .workshop-meta dt {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--brand);
+  }
+
+  .workshop-meta dd {
+    margin: 0.15rem 0 0;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  .ws-details {
+    margin-top: 1rem;
+    border-top: 1px solid var(--border);
+    padding-top: 0.9rem;
+  }
+
+  .ws-details summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--brand);
+    padding-block: 0.35rem;
+  }
+
+  .ws-details__body {
+    padding-top: 0.9rem;
+    color: var(--ink-secondary);
+  }
+</style>

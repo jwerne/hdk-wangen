@@ -1,0 +1,299 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/plus-jakarta-sans';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import GlobalModals from '../components/GlobalModals.astro';
+import { siteConfig } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const basePrefix = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const rawPath = Astro.url.pathname;
+const currentPath =
+  basePrefix && rawPath.startsWith(basePrefix)
+    ? rawPath.slice(basePrefix.length) || '/'
+    : rawPath;
+const fullTitle = title.includes('Haus der Künste')
+  ? title
+  : `${title} | ${siteConfig.name}`;
+const canonicalUrl = new URL(Astro.url.pathname, siteConfig.url).href;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" href="/images/logo-hdk.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Zum Hauptinhalt springen</a>
+
+    <Header currentPath={currentPath} />
+
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+
+    <Footer />
+    <GlobalModals />
+
+    <script is:inline>
+      (() => {
+        // 1. Accessible Desktop Dropdowns
+        const dropdownBtns = Array.from(document.querySelectorAll('.nav-dropdown-btn'));
+
+        function closeAllDropdowns(exceptBtn = null) {
+          dropdownBtns.forEach((btn) => {
+            if (btn === exceptBtn) return;
+            const id = btn.getAttribute('aria-controls');
+            const menu = id ? document.getElementById(id) : null;
+            btn.setAttribute('aria-expanded', 'false');
+            btn.dataset.hoverOpen = 'false';
+            if (menu) menu.hidden = true;
+          });
+        }
+
+        dropdownBtns.forEach((btn) => {
+          const id = btn.getAttribute('aria-controls');
+          const menu = id ? document.getElementById(id) : null;
+          if (!menu) return;
+
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const expanded = btn.getAttribute('aria-expanded') === 'true';
+            // If menu was only opened via pointer hover, a click pins it open
+            if (expanded && btn.dataset.hoverOpen === 'true') {
+              btn.dataset.hoverOpen = 'false';
+              return;
+            }
+            closeAllDropdowns(btn);
+            btn.dataset.hoverOpen = 'false';
+            btn.setAttribute('aria-expanded', String(!expanded));
+            menu.hidden = expanded;
+          });
+
+          const parentLi = btn.closest('.nav-item');
+          if (parentLi) {
+            let hoverTimer;
+            parentLi.addEventListener('mouseenter', () => {
+              if (window.matchMedia('(hover: hover)').matches) {
+                clearTimeout(hoverTimer);
+                if (btn.getAttribute('aria-expanded') !== 'true') {
+                  closeAllDropdowns(btn);
+                  btn.dataset.hoverOpen = 'true';
+                  btn.setAttribute('aria-expanded', 'true');
+                  menu.hidden = false;
+                }
+              }
+            });
+            parentLi.addEventListener('mouseleave', () => {
+              if (window.matchMedia('(hover: hover)').matches) {
+                hoverTimer = setTimeout(() => {
+                  if (btn.dataset.hoverOpen === 'true') {
+                    btn.dataset.hoverOpen = 'false';
+                    btn.setAttribute('aria-expanded', 'false');
+                    menu.hidden = true;
+                  }
+                }, 160);
+              }
+            });
+          }
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!e.target.closest('.nav-item--has-dropdown')) {
+            closeAllDropdowns();
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            const openBtn = dropdownBtns.find((b) => b.getAttribute('aria-expanded') === 'true');
+            if (openBtn) {
+              closeAllDropdowns();
+              openBtn.focus();
+            }
+            const mobileBtn = document.getElementById('mobile-menu-toggle');
+            const mobileNav = document.getElementById('mobile-navigation');
+            if (mobileBtn && mobileNav && !mobileNav.hidden) {
+              mobileNav.hidden = true;
+              mobileBtn.setAttribute('aria-expanded', 'false');
+              mobileBtn.setAttribute('aria-label', 'Menü öffnen');
+              mobileBtn.focus();
+            }
+          }
+        });
+
+        // 2. Accessible Mobile Drawer
+        const mobileBtn = document.getElementById('mobile-menu-toggle');
+        const mobileNav = document.getElementById('mobile-navigation');
+        if (mobileBtn && mobileNav) {
+          mobileBtn.addEventListener('click', () => {
+            const isOpen = mobileBtn.getAttribute('aria-expanded') === 'true';
+            mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+            mobileBtn.setAttribute('aria-label', isOpen ? 'Menü öffnen' : 'Menü schließen');
+            mobileNav.hidden = isOpen;
+          });
+        }
+
+        // 3. Accessible Native <dialog> Modals
+        let lastTrigger = null;
+        document.addEventListener('click', (e) => {
+          const openBtn = e.target.closest('[data-open-dialog]');
+          if (openBtn) {
+            const targetId = openBtn.getAttribute('data-open-dialog');
+            const dialog = targetId ? document.getElementById(targetId) : null;
+            if (dialog && typeof dialog.showModal === 'function') {
+              lastTrigger = openBtn;
+              // Optional prefill (e.g. workshop name)
+              const prefillField = openBtn.getAttribute('data-prefill-field');
+              const prefillVal = openBtn.getAttribute('data-prefill-value');
+              if (prefillField && prefillVal) {
+                const input = dialog.querySelector(`[name="${prefillField}"]`);
+                if (input) input.value = prefillVal;
+              }
+              // Close mobile menu if open
+              if (mobileNav && !mobileNav.hidden && mobileBtn) {
+                mobileNav.hidden = true;
+                mobileBtn.setAttribute('aria-expanded', 'false');
+                mobileBtn.setAttribute('aria-label', 'Menü öffnen');
+              }
+              dialog.showModal();
+              return;
+            }
+          }
+
+          const closeBtn = e.target.closest('[data-close-dialog]');
+          if (closeBtn) {
+            const dialog = closeBtn.closest('dialog');
+            if (dialog) dialog.close();
+            return;
+          }
+
+          // Click on backdrop closes dialog
+          if (e.target.tagName === 'DIALOG') {
+            const rect = e.target.getBoundingClientRect();
+            const inDialog =
+              e.clientY >= rect.top &&
+              e.clientY <= rect.bottom &&
+              e.clientX >= rect.left &&
+              e.clientX <= rect.right;
+            if (!inDialog) e.target.close();
+          }
+        });
+
+        document.querySelectorAll('dialog.hdk-dialog').forEach((dialog) => {
+          dialog.addEventListener('close', () => {
+            if (lastTrigger && typeof lastTrigger.focus === 'function') {
+              lastTrigger.focus();
+            }
+          });
+        });
+
+        // 4. 2-Click YouTube Consent Embeds
+        document.addEventListener('click', (e) => {
+          const btn = e.target.closest('.yt-load-btn');
+          if (!btn) return;
+          const frame = btn.closest('.yt-frame');
+          if (!frame) return;
+          const id = frame.getAttribute('data-youtube-id');
+          const title = frame.getAttribute('data-youtube-title') || 'YouTube Video';
+          if (!id) return;
+          const iframe = document.createElement('iframe');
+          iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&autoplay=1`;
+          iframe.title = title;
+          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+          iframe.allowFullscreen = true;
+          frame.innerHTML = '';
+          frame.appendChild(iframe);
+          iframe.focus();
+        });
+
+        // 5. Accessible Form Validation + Mailto Fallback for Static Preview
+        document.querySelectorAll('.js-hdk-form').forEach((form) => {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let firstInvalid = null;
+            const fields = Array.from(form.querySelectorAll('input, textarea, select'));
+
+            fields.forEach((field) => {
+              const errId = field.getAttribute('aria-describedby');
+              const errEl = errId ? document.getElementById(errId) : null;
+              let msg = '';
+
+              if (field.required) {
+                if (field.type === 'checkbox' && !field.checked) {
+                  msg = 'Bitte bestätigen Sie die Datenschutzerklärung bzw. Bedingungen.';
+                } else if (field.type !== 'checkbox' && !field.value.trim()) {
+                  msg = 'Bitte füllen Sie dieses Pflichtfeld aus.';
+                }
+              }
+
+              if (!msg && field.type === 'email' && field.value.trim()) {
+                const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value.trim());
+                if (!emailOk) {
+                  msg = 'Bitte geben Sie eine gültige E-Mail-Adresse ein.';
+                }
+              }
+
+              if (msg) {
+                field.setAttribute('aria-invalid', 'true');
+                if (errEl) errEl.textContent = msg;
+                if (!firstInvalid) firstInvalid = field;
+              } else {
+                field.removeAttribute('aria-invalid');
+                if (errEl) errEl.textContent = '';
+              }
+            });
+
+            const status = form.querySelector('.form-status');
+            if (firstInvalid) {
+              if (status) {
+                status.className = 'form-status form-status--error is-visible';
+                status.textContent =
+                  'Bitte prüfen Sie die markierten Pflichtfelder und korrigieren Sie die Eingaben.';
+              }
+              firstInvalid.focus();
+              return;
+            }
+
+            // Build mailto summary so the static prototype can be tested immediately
+            const subject = form.getAttribute('data-form-subject') || 'Anfrage hdk-wangen.de';
+            const lines = [];
+            new FormData(form).forEach((val, key) => {
+              if (key !== 'dsgvo' && String(val).trim()) {
+                lines.push(`${key}: ${val}`);
+              }
+            });
+            const mailtoHref = `mailto:kontakt@hdk-wangen.de?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+
+            if (status) {
+              status.className = 'form-status form-status--success is-visible';
+              status.innerHTML =
+                `Vielen Dank! Ihre Angaben wurden erfolgreich geprüft. ` +
+                `Da diese Vorschau noch ohne Mail-Server läuft, können Sie die Nachricht direkt per E-Mail absenden: ` +
+                `<a href="${mailtoHref}">E-Mail-Programm mit Ihren Angaben öffnen</a> (in Phase 2 erfolgt der Versand direkt im Hintergrund).`;
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

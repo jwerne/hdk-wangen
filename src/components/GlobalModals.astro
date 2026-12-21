@@ -1,0 +1,151 @@
+---
+import { siteConfig } from '../data/site';
+---
+
+<!-- Modal 1: Anmeldung zur kostenlosen Probestunde -->
+<dialog id="dialog-probestunde" class="hdk-dialog" aria-labelledby="dialog-probestunde-title">
+  <div class="dialog__header">
+    <div>
+      <span class="eyebrow">Unverbindlich ausprobieren</span>
+      <h2 id="dialog-probestunde-title" class="dialog__title">
+        Anmeldung zur kostenlosen Probestunde
+      </h2>
+    </div>
+    <button type="button" class="dialog__close" data-close-dialog aria-label="Dialog schließen">
+      &times;
+    </button>
+  </div>
+
+  <div class="dialog__body">
+    <p class="lead" style="font-size: 0.98rem; margin-bottom: 1.25rem;">
+      Bei Interesse an regelmäßigem Unterricht gilt die erste Stunde als kostenlose Probestunde.
+      Mit <span class="required-mark" aria-hidden="true">*</span> gekennzeichnete Felder sind Pflichtfelder.
+    </p>
+
+    <form class="form-grid form-grid--2 js-hdk-form" data-form-subject="Anfrage kostenlose Probestunde" novalidate>
+      <div class="form-field form-field--full">
+        <label for="probe-name">Name und Alter <span class="required-mark" aria-hidden="true">*</span></label>
+        <input id="probe-name" name="name_alter" type="text" required autocomplete="name" aria-describedby="probe-name-err" />
+        <span id="probe-name-err" class="field-error" aria-live="polite"></span>
+      </div>
+
+      <div class="form-field">
+        <label for="probe-email">E-Mail <span class="required-mark" aria-hidden="true">*</span></label>
+        <input id="probe-email" name="email" type="email" required autocomplete="email" aria-describedby="probe-email-err" />
+        <span id="probe-email-err" class="field-error" aria-live="polite"></span>
+      </div>
+
+      <div class="form-field">
+        <label for="probe-telefon">Telefon <span class="required-mark" aria-hidden="true">*</span></label>
+        <input id="probe-telefon" name="telefon" type="tel" required autocomplete="tel" aria-describedby="probe-telefon-err" />
+        <span id="probe-telefon-err" class="field-error" aria-live="polite"></span>
+      </div>
+
+      <div class="form-field">
+        <label for="probe-fach">Probestunde im Fach <span class="required-mark" aria-hidden="true">*</span></label>
+        <input id="probe-fach" name="fach" type="text" required placeholder="z. B. Klavier, Gitarre, Gesang, MFE" aria-describedby="probe-fach-err" />
+        <span id="probe-fach-err" class="field-error" aria-live="polite"></span>
+      </div>
+
+      <div class="form-field">
+        <label for="probe-vorkenntnisse">Vorkenntnisse</label>
+        <input id="probe-vorkenntnisse" name="vorkenntnisse" type="text" placeholder="z. B. Anfänger, 2 Jahre Unterricht" />
+      </div>
+
+      <div class="form-field form-field--full">
+        <label for="probe-nachricht">Ihre Nachricht</label>
+        <textarea id="probe-nachricht" name="nachricht" placeholder="Wunschtage, Standort Wangen oder Vogt, weitere Hinweise"></textarea>
+      </div>
+
+      <div class="form-field form-field--full">
+        <label class="checkbox-field" for="probe-dsgvo">
+          <input id="probe-dsgvo" name="dsgvo" type="checkbox" required aria-describedby="probe-dsgvo-err" />
+          <span>
+            <span class="required-mark" aria-hidden="true">*</span> Ich stimme zu, dass meine Angaben aus diesem Formular zur Beantwortung meiner Anfrage erhoben und verarbeitet werden. Eine Weitergabe an Dritte findet grundsätzlich nicht statt. Sie können Ihre erteilte Einwilligung jederzeit widerrufen. Die gültige <a href="/datenschutz/">Datenschutzerklärung</a> habe ich zur Kenntnis genommen.
+          </span>
+        </label>
+        <span id="probe-dsgvo-err" class="field-error" aria-live="polite"></span>
+      </div>
+
+      <div class="form-field form-field--full">
+        <div class="form-status" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="form-field form-field--full">
+        <div class="btn-group">
+          <button type="submit" class="btn btn--primary">Anmeldung absenden</button>
+          <a href={siteConfig.contact.phoneHref} class="btn btn--ghost btn--sm">
+            Oder anrufen: {siteConfig.contact.phoneDisplay}
+          </a>
+        </div>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<!-- Modal 2: Kontaktformular -->
+<dialog id="dialog-kontakt" class="hdk-dialog" aria-labelledby="dialog-kontakt-title">
+  <div class="dialog__header">
+    <div>
+      <span class="eyebrow">Schreiben Sie uns</span>
+      <h2 id="dialog-kontakt-title" class="dialog__title">Kontaktformular</h2>
+    </div>
+    <button type="button" class="dialog__close" data-close-dialog aria-label="Dialog schließen">
+      &times;
+    </button>
+  </div>
+
+  <div class="dialog__body">
+    <p class="lead" style="font-size: 0.98rem; margin-bottom: 1.25rem;">
+      Mit <span class="required-mark" aria-hidden="true">*</span> gekennzeichnete Felder müssen ausgefüllt werden.
+    </p>
+
+    <form class="form-grid form-grid--2 js-hdk-form" data-form-subject="Kontaktanfrage über hdk-wangen.de" novalidate>
+      <div class="form-field">
+        <label for="kmodal-name">Name <span class="required-mark" aria-hidden="true">*</span></label>
+        <input id="kmodal-name" name="name" type="text" required autocomplete="name" aria-describedby="kmodal-name-err" />
+        <span id="kmodal-name-err" class="field-error" aria-live="polite"></span>
+      </div>
+
+      <div class="form-field">
+        <label for="kmodal-email">E-Mail <span class="required-mark" aria-hidden="true">*</span></label>
+        <input id="kmodal-email" name="email" type="email" required autocomplete="email" aria-describedby="kmodal-email-err" />
+        <span id="kmodal-email-err" class="field-error" aria-live="polite"></span>
+      </div>
+
+      <div class="form-field">
+        <label for="kmodal-telefon">Telefonnummer (für Terminvereinbarung)</label>
+        <input id="kmodal-telefon" name="telefon" type="tel" autocomplete="tel" />
+      </div>
+
+      <div class="form-field">
+        <label for="kmodal-interesse">Interesse an <span class="required-mark" aria-hidden="true">*</span></label>
+        <input id="kmodal-interesse" name="interesse" type="text" required placeholder="z. B. Instrumentalunterricht, Musik-Zeitkarte" aria-describedby="kmodal-interesse-err" />
+        <span id="kmodal-interesse-err" class="field-error" aria-live="polite"></span>
+      </div>
+
+      <div class="form-field form-field--full">
+        <label for="kmodal-nachricht">Ihre Nachricht</label>
+        <textarea id="kmodal-nachricht" name="nachricht"></textarea>
+      </div>
+
+      <div class="form-field form-field--full">
+        <label class="checkbox-field" for="kmodal-dsgvo">
+          <input id="kmodal-dsgvo" name="dsgvo" type="checkbox" required aria-describedby="kmodal-dsgvo-err" />
+          <span>
+            <span class="required-mark" aria-hidden="true">*</span> Ich stimme zu, dass meine Angaben aus diesem Formular zur Beantwortung meiner Anfrage erhoben und verarbeitet werden und akzeptiere die <a href="/datenschutz/">Datenschutzerklärung</a>.
+          </span>
+        </label>
+        <span id="kmodal-dsgvo-err" class="field-error" aria-live="polite"></span>
+      </div>
+
+      <div class="form-field form-field--full">
+        <div class="form-status" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="form-field form-field--full">
+        <button type="submit" class="btn btn--primary">Nachricht absenden</button>
+      </div>
+    </form>
+  </div>
+</dialog>
